@@ -137,30 +137,6 @@ button,input{font-family:inherit}
 .ba-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
 .ba-hint{margin:12px 0 0;font-size:15px;color:var(--muted)}
 
-/* reviews */
-.reviews{background:var(--accent)}
-.reviews .wrap{padding-top:88px;padding-bottom:88px}
-.rev-top{display:flex;flex-wrap:wrap;gap:40px 64px;align-items:flex-start}
-.rev-top>div{flex:1 1 300px;min-width:0}
-.rev-top h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;margin-bottom:12px}
-.rev-top p{margin:0}
-.rev{margin:0;border-top:2px solid var(--ink);padding-top:16px}
-.rev .stars{font-weight:700;margin-bottom:8px;font-size:15px}
-.rev blockquote{margin:0;font-size:17px}
-.rev figcaption{margin-top:12px;font-weight:600;font-size:15px}
-.rev-main{flex:2 1 560px;min-width:0;padding-top:24px}
-.rev-main blockquote{font-family:'Zilla Slab',serif;font-weight:600;font-size:clamp(24px,2.6vw,32px);line-height:1.2}
-.rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px;margin-top:48px}
-
-/* services */
-.svc{padding-top:104px;padding-bottom:104px}
-.svc .h2{margin-bottom:48px}
-.svc-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) 240px;gap:12px 40px;padding:28px 0;border-top:1px solid var(--ink);align-items:baseline}
-.svc-row h3{font-size:26px;line-height:1.15}
-.svc-row p{margin:0;color:#2A2C2F}
-.svc-row a{justify-self:end;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
-.svc-note{margin:0;padding-top:28px;border-top:1px solid var(--ink);color:var(--muted)}
-
 /* projects */
 .projects{background:var(--bg2);border-top:1px solid var(--line)}
 .projects .wrap{padding-top:96px;padding-bottom:96px}
@@ -186,19 +162,6 @@ button,input{font-family:inherit}
 .lightbox button{width:48px;height:48px;border:1px solid #5A5C60;background:var(--ink);color:#fff;font-size:24px;cursor:pointer;border-radius:0}
 .lb-close{position:absolute;top:12px;right:12px}
 
-/* epoxy */
-.vs{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.vs .wrap{padding-top:96px;padding-bottom:96px;display:flex;flex-wrap:wrap;gap:64px}
-.vs .wrap>div:first-child{flex:1 1 420px;min-width:0}
-.vs h2{font-size:clamp(30px,3.6vw,44px);line-height:1.08;margin-bottom:20px}
-.vs p{margin:0 0 16px;color:#2A2C2F}
-.layers{flex:1 1 480px;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-self:center;font-size:14px;font-weight:600}
-.layers b{display:block;font-size:17px;margin-bottom:12px}
-.l-coat{height:28px;background:#8F8C86;color:#fff;display:flex;align-items:center;padding:0 10px}
-.l-gap{height:6px;background:var(--bg)}
-.l-pol{height:12px;background:var(--ink);border-top:3px solid var(--accent);margin-top:34px}
-.l-con{height:150px;background:#B5B2AC;display:flex;align-items:flex-end;padding:10px}
-
 /* faq */
 .faq{display:flex;flex-wrap:wrap;gap:56px;padding-top:104px;padding-bottom:104px}
 .faq>div:first-child{flex:1 1 300px;min-width:0}
@@ -212,16 +175,150 @@ button,input{font-family:inherit}
 .faq-list details[open] summary::after{content:"−";background:var(--ink);color:#fff}
 .faq-list p{margin:0;padding:0 48px 24px 0;color:#2A2C2F}
 
+/* reviews */
+.reviews{background:var(--ink);color:#fff;padding:96px 0 72px;position:relative;overflow:hidden}
+.reviews::before{content:"”";position:absolute;right:4%;top:-40px;font-family:'Zilla Slab',serif;font-weight:700;font-size:420px;line-height:1;color:#FF7A1A;opacity:.08;pointer-events:none}
+.rev-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:40px}
+.rev-head p{margin:12px 0 0;color:var(--dark-muted);max-width:520px}
+.rev-score{display:flex;gap:4px;margin-bottom:16px}
+.rev-score svg{width:28px;height:28px;fill:#F5B301;filter:drop-shadow(0 0 10px rgba(245,179,1,.35))}
+.js .rev-score svg{animation:starPop .5s cubic-bezier(.3,1.6,.5,1) both;animation-play-state:paused}
+.rev-score.in svg{animation-play-state:running}
+.rev-score svg:nth-child(2){animation-delay:.08s}.rev-score svg:nth-child(3){animation-delay:.16s}.rev-score svg:nth-child(4){animation-delay:.24s}.rev-score svg:nth-child(5){animation-delay:.32s}
+@keyframes starPop{from{opacity:0;transform:scale(.3) rotate(-30deg)}to{opacity:1;transform:none}}
+.slider-nav{display:flex;gap:8px}
+.slider-nav button{width:52px;height:52px;border:1px solid #5A5C60;background:transparent;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,border-color .2s,color .2s}
+.slider-nav button:hover{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+.sl-track{list-style:none;margin:0;display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:12px max(24px,calc((100vw - 1152px) / 2)) 36px;scroll-padding-left:max(24px,calc((100vw - 1152px) / 2));scrollbar-width:none}
+.sl-track::-webkit-scrollbar{display:none}
+.sl-track:focus-visible{outline-offset:-3px}
+.rcard{flex:0 0 min(380px,84vw);scroll-snap-align:start;background:#fff;color:var(--ink);padding:28px;display:flex;flex-direction:column;gap:20px;position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.rcard:hover{transform:translateY(-8px);box-shadow:0 22px 44px rgba(0,0,0,.45)}
+.rcard::after{content:"”";position:absolute;right:14px;top:-34px;font-family:'Zilla Slab',serif;font-weight:700;font-size:150px;line-height:1;color:var(--accent);opacity:.22;pointer-events:none}
+.rcard.feat{background:var(--accent);flex-basis:min(480px,84vw)}
+.rcard.feat::after{color:var(--ink);opacity:.15}
+.rcard.feat blockquote{font-size:24px}
+.rc-top{position:relative;z-index:1;padding-right:56px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.stars5::before{content:"★★★★★";color:#F5B301;font-size:22px;letter-spacing:2px;text-shadow:0 1px 0 rgba(0,0,0,.15)}
+.rcard.feat .stars5::before{color:var(--ink)}
+.g{font-size:13px;font-weight:600;border:1px solid var(--line);padding:4px 10px;border-radius:99px}
+.rcard.feat .g{border-color:rgba(18,19,20,.4)}
+.rcard blockquote{margin:0;font-family:'Zilla Slab',serif;font-weight:600;font-size:20px;line-height:1.3;position:relative;z-index:1}
+.who{margin-top:auto;display:flex;gap:12px;align-items:center}
+.av{flex:0 0 44px;height:44px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+.who b{display:block}.who small{display:block;font-size:14px;color:#4A4C50}
+.rcard.feat .who small{color:#2A2C2F}
+.sl-foot{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.sl-dots{display:flex;gap:8px;flex-wrap:wrap}
+.sl-dots button{width:12px;height:12px;padding:0;border:0;border-radius:99px;background:#5A5C60;cursor:pointer;position:relative;overflow:hidden;transition:width .3s,background .3s}
+.sl-dots button::before{content:"";position:absolute;inset:-16px}
+.sl-dots button.on{width:44px;background:#3A3C40}
+.sl-dots button.on i{position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--accent);transform-origin:left;animation:dotFill 6s linear both}
+.slider-paused .sl-dots button.on i{animation-play-state:paused}
+.sl-stopped .sl-dots button.on i{animation:none;transform:scaleX(1)}
+@keyframes dotFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.sl-pause{min-height:44px;background:transparent;border:0;color:var(--dark-muted);text-decoration:underline;font-size:14px;cursor:pointer}
+
+/* services */
+.svc{padding:104px 0}
+.svc-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px 32px;margin-bottom:40px}
+.svc-head p{margin:0;color:var(--muted)}
+.svc-wrap{display:grid;grid-template-columns:360px minmax(0,1fr);border:1px solid var(--ink);background:#fff}
+.svc-tabs{display:flex;flex-direction:column;border-right:1px solid var(--ink)}
+.svc-tabs button{flex:1;display:flex;gap:18px;align-items:center;text-align:left;padding:22px 24px;background:#fff;color:var(--ink);border:0;border-bottom:1px solid var(--line);cursor:pointer;font-size:inherit;transition:background .25s,color .25s}
+.svc-tabs button:last-child{border-bottom:0}
+.svc-tabs button:hover{background:#F1EFEA}
+.svc-tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
+.svc-tabs .n{font-family:'Zilla Slab',serif;font-weight:700;font-size:30px;color:#B0ADA6;transition:color .25s,transform .25s}
+.svc-tabs button[aria-selected="true"] .n{color:var(--accent);transform:scale(1.1)}
+.svc-tabs b{display:block;font-size:18px}
+.svc-tabs small{display:block;font-size:14px;color:#55575B}
+.svc-tabs button[aria-selected="true"] small{color:var(--dark-muted)}
+.svc-panel{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:440px}
+.svc-panel[hidden]{display:none}
+.sp-img{overflow:hidden;position:relative;background:#D7D4CD}
+.sp-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.svc-panel.on .sp-img img{animation:imgIn 1.1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes imgIn{from{transform:scale(1.12);opacity:.4}to{transform:none;opacity:1}}
+.sp-body{padding:40px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.svc-panel.on .sp-body>*{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+.svc-panel.on .sp-body>*:nth-child(2){animation-delay:.06s}.svc-panel.on .sp-body>*:nth-child(3){animation-delay:.12s}.svc-panel.on .sp-body>*:nth-child(4){animation-delay:.18s}
+.sp-body h3{font-size:32px;line-height:1.1}
+.sp-body p{margin:0;color:#2A2C2F}
+.sp-body .btn{align-self:flex-start}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;counter-reset:st}
+.steps li{counter-increment:st;display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;background:var(--bg);font-weight:600;font-size:15px}
+.steps li::before{content:counter(st);width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+.steps li+li{position:relative}
+.svc-extra{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.svc-extra li{border-top:2px solid var(--ink);padding-top:14px;color:#2A2C2F;font-size:16px}
+.svc-extra b{display:block;font-size:17px;color:var(--ink);margin-bottom:4px}
+
+/* epoxy */
+.vs{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:104px 0}
+.vs-head{max-width:780px}
+.vs-head p{margin:16px 0 0;color:var(--muted);font-size:18px}
+.vs-switch{display:inline-flex;border:2px solid var(--ink);margin-top:32px;background:#fff}
+.vs-switch button{min-height:52px;padding:0 24px;border:0;background:transparent;color:var(--ink);font-weight:700;font-size:17px;cursor:pointer;transition:background .25s,color .25s}
+.vs-switch button[aria-selected="true"]{background:var(--ink);color:#fff}
+.vs-stage{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;margin-top:28px;align-items:center}
+.xsec{position:relative;height:360px;background:linear-gradient(#F6F5F2,#E6E4DF);border:1px solid var(--line);overflow:hidden}
+.xs-con{position:absolute;left:0;right:0;bottom:0;height:52%;background-color:#B5B2AC;background-image:radial-gradient(#8F8C86 1.5px,transparent 2px),radial-gradient(#D2CFC9 1.5px,transparent 2px);background-size:22px 18px,31px 27px;background-position:0 0,11px 9px}
+.xs-con span,.xs-top span,.xs-coat span{position:absolute;left:16px;font-size:13px;font-weight:700}
+.xs-con span{bottom:12px}
+.xs-top{position:absolute;left:0;right:0;bottom:52%;height:18px;background:#2A2C2F;border-top:3px solid var(--accent);transition:opacity .5s}
+.xs-top span{top:-30px;color:var(--ink)}
+.xs-top::after{content:"";position:absolute;top:-3px;bottom:0;left:0;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:sweep 3s ease-in-out infinite}
+@keyframes sweep{0%{transform:translateX(-120%)}60%,100%{transform:translateX(420%)}}
+.xs-coat{position:absolute;left:0;right:0;bottom:52%;height:46px;background:#8F8C86;color:#fff;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .5s;transform:translateY(-120px);opacity:0}
+.xs-coat span{top:14px}
+.xs-coat i{position:absolute;top:0;height:46px;background:linear-gradient(#E6E4DF,#E6E4DF);clip-path:polygon(0 0,100% 0,70% 60%,30% 40%);transform:scaleY(0);transform-origin:top;transition:transform .8s .5s}
+.xs-coat i:nth-of-type(1){left:38%;width:70px}.xs-coat i:nth-of-type(2){left:62%;width:46px}.xs-coat i:nth-of-type(3){left:82%;width:90px}
+.xs-light{position:absolute;top:-40px;left:18%;width:60px;height:240px;background:linear-gradient(rgba(255,214,150,0),rgba(255,214,150,.7));transform:rotate(-28deg);transform-origin:bottom;transition:opacity .5s}
+.xs-light::after{content:"";position:absolute;left:150px;top:30px;width:60px;height:220px;background:linear-gradient(rgba(255,214,150,.55),rgba(255,214,150,0));transform:rotate(56deg);transform-origin:bottom left}
+.xs-cap{position:absolute;right:20px;top:20px;max-width:58%;text-align:right}
+.xs-cap b{display:block;font-family:'Zilla Slab',serif;font-size:22px;line-height:1.15}
+.xs-cap span{display:block;font-size:15px;color:#3E4044;margin-top:6px}
+.vs-stage[data-mode="zyw"] .xs-coat{transform:none;opacity:1}
+.vs-stage[data-mode="zyw"] .xs-coat i{transform:scaleY(1)}
+.vs-stage[data-mode="zyw"] .xs-top{opacity:0}
+.vs-stage[data-mode="zyw"] .xs-light::after{opacity:0}
+.vs-stage[data-mode="zyw"] .xs-light{opacity:.35}
+.vs-points{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.vs-points[hidden]{display:none}
+.vs-points li{padding-left:20px;border-left:3px solid var(--accent);color:#2A2C2F}
+[data-zyw-list] li{border-left-color:#8F8C86}
+.vs-points b{display:block;color:var(--ink);font-size:18px}
+.vs-points:not([hidden]) li{animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
+.vs-points li:nth-child(2){animation-delay:.06s}.vs-points li:nth-child(3){animation-delay:.12s}.vs-points li:nth-child(4){animation-delay:.18s}
+.vs-table-wrap{margin-top:56px}
+.vs-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line)}
+.vs-table caption{text-align:left;font-family:'Zilla Slab',serif;font-weight:700;font-size:24px;padding-bottom:16px}
+.vs-table th,.vs-table td{text-align:left;padding:16px 20px;border-bottom:1px solid var(--line);vertical-align:top}
+.vs-table thead th{font-size:17px}
+.vs-table thead th.win{background:var(--ink);color:#fff}
+.vs-table tbody th{font-weight:600;color:var(--muted);width:22%}
+.vs-table td.win{font-weight:600;background:#FFF4EB}
+.vs-cta{margin-top:40px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;border-top:1px solid var(--ink);padding-top:28px}
+.vs-cta p{margin:0;font-family:'Zilla Slab',serif;font-weight:700;font-size:24px;line-height:1.25;max-width:640px}
+
 /* contact */
-.contact .wrap{padding-top:96px;padding-bottom:96px;display:flex;flex-wrap:wrap;gap:48px 80px}
-.contact .wrap>div{flex:1 1 440px;min-width:0}
-.contact .big{color:var(--accent);font-family:'Zilla Slab',serif;font-weight:700;font-size:clamp(36px,4.4vw,56px);text-decoration:none;line-height:1}
-.contact p{margin:16px 0 32px;color:#DADCDF}
-.contact address{flex:1 1 320px;min-width:0;font-style:normal;display:grid;grid-template-columns:auto 1fr;gap:14px 24px;align-content:start;color:#DADCDF}
+.contact .wrap{padding-top:96px;padding-bottom:96px;display:grid;grid-template-columns:minmax(0,1fr) 440px;grid-template-areas:'left form' 'addr form';gap:32px 80px;align-items:start}
+.c-left{grid-area:left}.c-form{grid-area:form}.c-addr{grid-area:addr}
+.c-sub{margin:20px 0 16px;color:#DADCDF;font-size:18px;max-width:520px}
+.contact .big{color:var(--accent);font-family:'Zilla Slab',serif;font-weight:700;font-size:clamp(36px,4.4vw,56px);text-decoration:none;line-height:1;display:inline-block}
+.contact address{font-style:normal;display:grid;grid-template-columns:auto 1fr;gap:12px 24px;color:#DADCDF}
 .contact address span:nth-child(odd){color:#A9ACB0}
 .contact address a{color:#fff}
-footer .wrap{padding-top:24px;padding-bottom:104px;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 24px}
-footer a{margin-left:auto}
+.c-form{background:#1B1C1E;border:1px solid #3A3C40}
+.c-form fieldset{border:0;margin:0;padding:0}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills label{cursor:pointer}
+.pills input{position:absolute;opacity:0;width:1px;height:1px}
+.pills span{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #5A5C60;font-weight:600;font-size:15px;transition:background .2s,border-color .2s,color .2s}
+.pills label:hover span{border-color:#fff}
+.pills input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+.pills input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
 
 /* clients marquee */
 .clients{padding:40px 0 56px}
@@ -275,8 +372,6 @@ footer a{margin-left:auto}
 .zoom:hover img{transform:scale(1.04)}
 .lightbox[open]{animation:fadeIn .25s ease}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-.svc-row a{background:linear-gradient(var(--accent),var(--accent)) no-repeat 0 100%/0 2px;text-decoration:none;transition:background-size .3s}
-.svc-row a:hover{background-size:100% 2px;color:var(--ink)}
 .faq-list summary::after{transition:transform .25s,background .25s,color .25s}
 .faq-list details[open] summary::after{transform:rotate(180deg)}
 :root{interpolate-size:allow-keywords}
@@ -301,8 +396,6 @@ footer a{margin-left:auto}
 }
 @media (max-width:760px){
   .hidesm{display:none!important}
-  .rev-grid{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;margin:48px -24px 0;padding:0 24px 8px;scroll-padding:0 24px}
-  .rev-grid>*{scroll-snap-align:start}
   .q-body{padding:20px}
   .q-head{padding:14px 20px}
   .pgrid{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:80%;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 -24px;padding:0 24px 8px;scroll-padding:0 24px}
@@ -310,13 +403,38 @@ footer a{margin-left:auto}
   .pgrid .wide{grid-column:auto}
   .zoom img,.wide .zoom img{height:auto;object-fit:initial}
   .proj-head p::after{content:" Przesuń w bok, żeby zobaczyć kolejne."}
-  .svc-row{grid-template-columns:1fr}
-  .svc-row a{justify-self:start}
-  .mbar.hide{transform:translateY(110%)}
+    .mbar.hide{transform:translateY(110%)}
   .mbar{transition:transform .25s;display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
   .mbar a{flex:1;height:60px;display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font-weight:600}
   .mbar a+a{flex:1.4;background:var(--accent);color:var(--ink);font-weight:700}
   .faq-list p{padding-right:0}
+  .reviews{padding:72px 0 56px}
+  .slider-nav{display:none}
+  .rcard{padding:24px}
+  .rcard.feat blockquote{font-size:21px}
+  .svc{padding:72px 0}
+  .svc-wrap{grid-template-columns:1fr}
+  .svc-tabs{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--ink);scroll-snap-type:x mandatory;scrollbar-width:none}
+  .svc-tabs button{flex:0 0 auto;min-width:210px;border-bottom:0;border-right:1px solid var(--line);padding:16px;scroll-snap-align:start}
+  .svc-tabs .n{font-size:22px}
+  .svc-panel{grid-template-columns:1fr;min-height:0}
+  .sp-img{height:220px}
+  .sp-body{padding:24px}
+  .sp-body h3{font-size:26px}
+  .svc-extra{grid-template-columns:1fr}
+  .vs{padding:72px 0}
+  .vs-switch{display:flex}
+  .vs-switch button{flex:1;padding:0 10px;font-size:15px}
+  .vs-stage{grid-template-columns:1fr;gap:28px}
+  .xsec{height:300px}
+  .xs-cap{max-width:72%;right:14px;top:14px}
+  .xs-cap b{font-size:19px}
+  .vs-table thead{display:none}
+  .vs-table tr{display:grid;grid-template-columns:1fr 1fr}
+  .vs-table tbody th{grid-column:1/-1;width:auto;padding-bottom:4px;border-bottom:0;color:var(--ink)}
+  .vs-table td{padding-top:8px;font-size:15px}
+  .vs-table td::before{content:attr(data-l);display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:2px}
+  .contact .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:'left' 'form' 'addr';padding-top:72px;padding-bottom:72px}
   .logos-track li{width:150px;height:72px}
   .logos-track{animation-duration:35s}
 }
@@ -469,33 +587,93 @@ footer a{margin-left:auto}
 
   <section class="reviews" aria-labelledby="opinie">
     <div class="wrap">
-      <div class="rev-top">
+      <div class="rev-head">
         <div>
-          <h2 id="opinie">Opinie z Google</h2>
-          <p>Fragmenty opinii z wizytówki LIMAR w Google. Każda ma ocenę 5/5.</p>
+          <div class="rev-score" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg></div>
+          <h2 id="opinie" class="h2">Co mówią klienci</h2>
+          <p>Opinie z wizytówki LIMAR w Google. Każda z poniższych ma ocenę 5/5.</p>
         </div>
-        <figure class="rev rev-main">
-          <div class="stars"><span aria-hidden="true">★★★★★</span> 5/5</div>
-          <blockquote>„Kilka miesięcy temu potrzebowałam odnowić powierzchnię betonową, efekty było widać natychmiast, a do dnia dzisiejszego nie pojawiły się żadne ubytki. Podłoga wygląda jak nowa pomimo intensywnego użytkowania”</blockquote>
-          <figcaption>Monika Orłowska · posadzka betonowa · opinia z Google</figcaption>
-        </figure>
+        <div class="slider-nav">
+          <button type="button" class="sl-prev" aria-label="Poprzednia opinia"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button type="button" class="sl-next" aria-label="Następna opinia"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
       </div>
-      <div class="rev-grid">
-        <figure class="rev"><div class="stars"><span aria-hidden="true">★★★★★</span> 5/5</div><blockquote>„Taras z lastryko wrócił do czasów swojej świetności sprzed 70 lat. Gładki, jasny, bez ubytków. Natomiast kafelki z lastryko w sieni są pięknie wypolerowane. Świetna robota. Polecam.”</blockquote><figcaption>Joanna Sysa · taras i sień z lastryko</figcaption></figure>
-        <figure class="rev"><div class="stars"><span aria-hidden="true">★★★★★</span> 5/5</div><blockquote>„Pan Olaf to profesjonalista, odpowie na każde pytanie i fachowo doradzi. (…) Po wszystkim został porządek co jest dodatkowym plusem.”</blockquote><figcaption>Karolina Sokół</figcaption></figure>
-        <figure class="rev"><div class="stars"><span aria-hidden="true">★★★★★</span> 5/5</div><blockquote>„Polecam. Punktualnie, słownie, rzetelnie, czysto i dokładnie. Marmur w kuchni, salonie oraz schody lśniące jak nowe.”</blockquote><figcaption>Anna Apalko · marmur i schody</figcaption></figure>
-        <figure class="rev"><div class="stars"><span aria-hidden="true">★★★★★</span> 5/5</div><blockquote>„Świetny efekt po szlifowaniu betonu, garaż jak nowy”</blockquote><figcaption>Kacper Gobiec · garaż</figcaption></figure>
-      </div>
+    </div>
+    <div class="slider" aria-roledescription="karuzela" aria-label="Opinie klientów">
+      <ul class="sl-track" tabindex="0">
+        <li class="rcard feat"><div class="rc-top"><span class="stars5" role="img" aria-label="5 na 5 gwiazdek"></span><span class="g">Google</span></div><blockquote>Kilka miesięcy temu potrzebowałam odnowić powierzchnię betonową, efekty było widać natychmiast, a do dnia dzisiejszego nie pojawiły się żadne ubytki. Podłoga wygląda jak nowa pomimo intensywnego użytkowania</blockquote><div class="who"><span class="av" style="background:#B04C06">M</span><span><b>Monika Orłowska</b><small>posadzka betonowa</small></span></div></li>
+        <li class="rcard"><div class="rc-top"><span class="stars5" role="img" aria-label="5 na 5 gwiazdek"></span><span class="g">Google</span></div><blockquote>Taras z lastryko wrócił do czasów swojej świetności sprzed 70 lat. Gładki, jasny, bez ubytków. Natomiast kafelki z lastryko w sieni są pięknie wypolerowane. Świetna robota. Polecam.</blockquote><div class="who"><span class="av" style="background:#3D5A80">J</span><span><b>Joanna Sysa</b><small>taras i sień z lastryko</small></span></div></li>
+        <li class="rcard"><div class="rc-top"><span class="stars5" role="img" aria-label="5 na 5 gwiazdek"></span><span class="g">Google</span></div><blockquote>Pełen profesjonalizm! Skorzystałem z usług firmy przy szlifowaniu posadzki betonowej i efekt końcowy przerósł moje oczekiwania.</blockquote><div class="who"><span class="av" style="background:#2F6F4E">N</span><span><b>Norman Snarski</b><small>szlifowanie posadzki betonowej</small></span></div></li>
+        <li class="rcard"><div class="rc-top"><span class="stars5" role="img" aria-label="5 na 5 gwiazdek"></span><span class="g">Google</span></div><blockquote>Pan Olaf to profesjonalista, odpowie na każde pytanie i fachowo doradzi. (…) Po wszystkim został porządek co jest dodatkowym plusem.</blockquote><div class="who"><span class="av" style="background:#7A4E9E">K</span><span><b>Karolina Sokół</b><small>obsługa i porządek po pracy</small></span></div></li>
+        <li class="rcard"><div class="rc-top"><span class="stars5" role="img" aria-label="5 na 5 gwiazdek"></span><span class="g">Google</span></div><blockquote>Polecam. Punktualnie, słownie, rzetelnie, czysto i dokładnie. Marmur w kuchni, salonie oraz schody lśniące jak nowe.</blockquote><div class="who"><span class="av" style="background:#8A6A1F">A</span><span><b>Anna Apalko</b><small>marmur i schody</small></span></div></li>
+        <li class="rcard"><div class="rc-top"><span class="stars5" role="img" aria-label="5 na 5 gwiazdek"></span><span class="g">Google</span></div><blockquote>Świetny efekt po szlifowaniu betonu, garaż jak nowy</blockquote><div class="who"><span class="av" style="background:#4A4C50">K</span><span><b>Kacper Gobiec</b><small>garaż</small></span></div></li>
+        <li class="rcard"><div class="rc-top"><span class="stars5" role="img" aria-label="5 na 5 gwiazdek"></span><span class="g">Google</span></div><blockquote>Pełen profesjonalizm, bardzo dobry kontakt. Praca została wykonana super! Jestem bardzo zadowolony. Na pewno w przyszłości skorzystam jeszcze z Państwa usług. Polecam!</blockquote><div class="who"><span class="av" style="background:#9A4205">Ł</span><span><b>Łukasz</b><small>opinia z Google</small></span></div></li>
+      </ul>
+    </div>
+    <div class="wrap sl-foot">
+      <div class="sl-dots" role="group" aria-label="Wybierz opinię"></div>
+      <button type="button" class="sl-pause" aria-pressed="false">Zatrzymaj</button>
     </div>
   </section>
 
-  <section class="wrap svc">
-    <h2 class="h2">Co polerujemy</h2>
-    <div class="svc-row"><h3>Dom i garaż</h3><p>Wylewki w garażach, salonach, piwnicach i pracowniach. Szlif, polerowanie do wybranego połysku i impregnacja, po której beton nie pyli.</p><a href="#wycena" data-seg-link="dom">Wyceń garaż lub dom</a></div>
-    <div class="svc-row"><h3>Hala i magazyn</h3><p>Posadzki przemysłowe w halach i magazynach. Szlifowanie, utwardzanie i polerowanie, także jako renowacja starej posadzki.</p><a href="#wycena" data-seg-link="hala">Wyceń halę</a></div>
-    <div class="svc-row"><h3>Lokale i budynki publiczne</h3><p>Sklepy, biura, hole, korytarze i budynki publiczne. Polerowany beton jest tu gotową podłogą, matową albo w wysokim połysku.</p><a href="#wycena" data-seg-link="lokal">Wyceń lokal</a></div>
-    <div class="svc-row"><h3>Lastryko, marmur, schody</h3><p>Schody zewnętrzne i klatki schodowe z lastryko, posadzki i parapety z marmuru oraz innego kamienia. Szlif, krystalizacja, impregnacja.</p><a href="#wycena" data-seg-link="kamien">Wyceń lastryko lub marmur</a></div>
-    <p class="svc-note">Przed polerowaniem uzupełniamy ubytki, rysy i pęknięcia, żeby się nie powiększały. Na koniec nakładamy impregnat, który wnika w materiał i chroni go przed wilgocią i plamami, a podłoże dalej oddycha. Odświeżamy i konserwujemy też posadzki wypolerowane wcześniej.</p>
+  <section class="svc" aria-labelledby="uslugi">
+    <div class="wrap">
+      <div class="svc-head">
+        <h2 id="uslugi" class="h2">Co polerujemy</h2>
+        <p>Wybierz obiekt i zobacz, jak wygląda praca u ciebie.</p>
+      </div>
+      <div class="svc-wrap">
+        <div class="svc-tabs" role="tablist" aria-label="Rodzaj obiektu">
+          <button type="button" role="tab" id="t-dom" aria-controls="p-dom" aria-selected="true" data-svc="dom"><span class="n">01</span><span><b>Dom i garaż</b><small>garaż, salon, piwnica</small></span></button>
+          <button type="button" role="tab" id="t-hala" aria-controls="p-hala" aria-selected="false" tabindex="-1" data-svc="hala"><span class="n">02</span><span><b>Hala i magazyn</b><small>posadzki przemysłowe</small></span></button>
+          <button type="button" role="tab" id="t-lokal" aria-controls="p-lokal" aria-selected="false" tabindex="-1" data-svc="lokal"><span class="n">03</span><span><b>Lokale i budynki publiczne</b><small>sklep, biuro, hol, korytarz</small></span></button>
+          <button type="button" role="tab" id="t-kamien" aria-controls="p-kamien" aria-selected="false" tabindex="-1" data-svc="kamien"><span class="n">04</span><span><b>Lastryko, marmur, schody</b><small>klatki, schody, parapety</small></span></button>
+        </div>
+        <div class="svc-panels">
+          <div class="svc-panel on" role="tabpanel" id="p-dom" aria-labelledby="t-dom">
+            <div class="sp-img"><img src="img/beton-polerowanie-posadzki.jpg" alt="Wypolerowana posadzka betonowa" width="1000" height="750" loading="lazy"></div>
+            <div class="sp-body">
+              <h3>Dom i garaż</h3>
+              <p>Wylewki w garażach, salonach, piwnicach i pracowniach. Po impregnacji beton przestaje pylić i staje się gotową podłogą, bez płytek i fug.</p>
+              <ol class="steps"><li>Szlif</li><li>Polerowanie</li><li>Impregnacja</li></ol>
+              <a class="btn btn-accent" href="#wycena" data-seg-link="dom">Wyceń garaż lub dom</a>
+            </div>
+          </div>
+          <div class="svc-panel" role="tabpanel" id="p-hala" aria-labelledby="t-hala" hidden>
+            <div class="sp-img"><img src="img/proba-polerowania-betonu.jpg" alt="Posadzka w hali podczas próby polerowania" width="1000" height="750" loading="lazy"></div>
+            <div class="sp-body">
+              <h3>Hala i magazyn</h3>
+              <p>Posadzki przemysłowe w halach i magazynach. Utwardzamy i polerujemy beton, żeby przestał pylić na towar i maszyny. Robimy też renowację starych posadzek.</p>
+              <ol class="steps"><li>Szlif</li><li>Utwardzanie</li><li>Polerowanie</li></ol>
+              <a class="btn btn-accent" href="#wycena" data-seg-link="hala">Wyceń halę</a>
+            </div>
+          </div>
+          <div class="svc-panel" role="tabpanel" id="p-lokal" aria-labelledby="t-lokal" hidden>
+            <div class="sp-img"><img src="img/beton-polerowany-hol.jpg" alt="Polerowana posadzka w holu budynku" width="1000" height="750" loading="lazy"></div>
+            <div class="sp-body">
+              <h3>Lokale i budynki publiczne</h3>
+              <p>Sklepy, biura, hole, korytarze i budynki publiczne. Polerowany beton jest tu gotową podłogą, matową albo w wysokim połysku dobranym do wnętrza.</p>
+              <ol class="steps"><li>Szlif</li><li>Polerowanie</li><li>Impregnacja</li></ol>
+              <a class="btn btn-accent" href="#wycena" data-seg-link="lokal">Wyceń lokal</a>
+            </div>
+          </div>
+          <div class="svc-panel" role="tabpanel" id="p-kamien" aria-labelledby="t-kamien" hidden>
+            <div class="sp-img"><img src="img/marmur-po.jpg" alt="Marmurowa posadzka po krystalizacji" width="776" height="556" loading="lazy"></div>
+            <div class="sp-body">
+              <h3>Lastryko, marmur, schody</h3>
+              <p>Schody zewnętrzne i klatki schodowe z lastryko, posadzki i parapety z marmuru oraz innego kamienia. Marmur po szlifie krystalizujemy, żeby odzyskał połysk.</p>
+              <ol class="steps"><li>Szlif</li><li>Krystalizacja</li><li>Impregnacja</li></ol>
+              <a class="btn btn-accent" href="#wycena" data-seg-link="kamien">Wyceń lastryko lub marmur</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <ul class="svc-extra">
+        <li><b>Naprawa ubytków</b><span>Przed polerowaniem uzupełniamy ubytki, rysy i pęknięcia, żeby się nie powiększały.</span></li>
+        <li><b>Impregnacja</b><span>Impregnat wnika w materiał i chroni go przed wilgocią i plamami, a podłoże dalej oddycha.</span></li>
+        <li><b>Konserwacja</b><span>Odświeżamy i konserwujemy posadzki wypolerowane wcześniej.</span></li>
+      </ul>
+    </div>
   </section>
 
   <section class="projects">
@@ -525,17 +703,57 @@ footer a{margin-left:auto}
     </div>
   </dialog>
 
-  <section class="vs">
+  <section class="vs" aria-labelledby="vs-h">
     <div class="wrap">
-      <div>
-        <h2>Czym polerowany beton różni się od posadzki żywicznej</h2>
-        <p>Żywica to dodatkowa warstwa wylana na beton. Tam, gdzie ruch jest największy, z czasem się ściera albo odspaja i trzeba ją odnawiać.</p>
-        <p>Polerowanie nie dodaje warstwy. Szlifujemy sam beton i polerujemy jego powierzchnię, więc nie ma powłoki, która mogłaby się złuszczyć.</p>
-        <p style="margin:0">Beton utwardzamy środkiem, który w niego wnika i tworzy kryształy. Zwiększa to twardość i odporność posadzki na ścieranie.</p>
+      <div class="vs-head">
+        <h2 id="vs-h" class="h2">Czym polerowany beton różni się od posadzki żywicznej</h2>
+        <p>To najczęstsze pytanie przy wycenie. Obie posadzki wyglądają podobnie w dniu odbioru. Różnica wychodzi po latach użytkowania.</p>
       </div>
-      <div class="layers" role="img" aria-label="Przekrój: żywica jako osobna warstwa na betonie, polerowany beton bez dodatkowej warstwy">
-        <div><b>Posadzka żywiczna</b><div class="l-coat">powłoka żywiczna</div><div class="l-gap"></div><div class="l-con">beton</div></div>
-        <div><b>Beton polerowany</b><div class="l-pol"></div><div class="l-con">beton, utwardzony i wypolerowany od góry</div></div>
+
+      <div class="vs-switch" role="tablist" aria-label="Porównaj">
+        <button type="button" role="tab" aria-selected="true" data-vs="pol" id="vs-t-pol" aria-controls="vs-panel">Beton polerowany</button>
+        <button type="button" role="tab" aria-selected="false" data-vs="zyw" id="vs-t-zyw" aria-controls="vs-panel" tabindex="-1">Posadzka żywiczna</button>
+      </div>
+
+      <div class="vs-stage" id="vs-panel" role="tabpanel" aria-labelledby="vs-t-pol" data-mode="pol">
+        <div class="xsec" role="img" aria-label="Przekrój posadzki">
+          <div class="xs-light" aria-hidden="true"></div>
+          <div class="xs-coat" aria-hidden="true"><span>powłoka żywiczna</span><i></i><i></i><i></i></div>
+          <div class="xs-top" aria-hidden="true"><span>utwardzona i wypolerowana powierzchnia betonu</span></div>
+          <div class="xs-con" aria-hidden="true"><span>beton</span></div>
+          <div class="xs-cap"><b data-pol="Bez dodatkowej warstwy" data-zyw="Osobna warstwa na betonie">Bez dodatkowej warstwy</b><span data-pol="Polerujemy sam beton. Utwardzacz wnika w niego i tworzy kryształy, które zwiększają twardość." data-zyw="Żywicę wylewa się na beton. W miejscach dużego ruchu z czasem się ściera albo odspaja.">Polerujemy sam beton. Utwardzacz wnika w niego i tworzy kryształy, które zwiększają twardość.</span></div>
+        </div>
+        <ul class="vs-points" data-pol-list>
+          <li><b>Nie ma czego zetrzeć</b>Połysk to powierzchnia samego betonu, więc nic się nie łuszczy.</li>
+          <li><b>Twardszy niż przed polerowaniem</b>Utwardzacz wnika w beton i zwiększa odporność na ścieranie.</li>
+          <li><b>Nie pyli i łatwo go sprzątać</b>Impregnat uszczelnia powierzchnię. Wystarczy mop i woda.</li>
+          <li><b>Naturalny wygląd</b>Od matu po wysoki połysk, z widocznym kruszywem.</li>
+        </ul>
+        <ul class="vs-points" data-zyw-list hidden>
+          <li><b>Dodatkowa warstwa</b>Żywica leży na betonie jako osobna powłoka.</li>
+          <li><b>Ściera się w ciągach</b>Tam, gdzie ruch jest największy, powłoka z czasem się zużywa.</li>
+          <li><b>Trzeba ją odnawiać</b>Po zużyciu nakłada się nową warstwę.</li>
+          <li><b>Dowolny kolor</b>Żywica może mieć jednolity, wybrany odcień.</li>
+        </ul>
+      </div>
+
+      <div class="vs-table-wrap">
+        <table class="vs-table">
+          <caption>Porównanie w skrócie</caption>
+          <thead><tr><th scope="col"><span class="sr-only">Cecha</span></th><th scope="col" class="win">Beton polerowany</th><th scope="col">Posadzka żywiczna</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Czym jest</th><td class="win" data-l="Beton polerowany">Wypolerowana i utwardzona powierzchnia betonu</td><td data-l="Posadzka żywiczna">Warstwa żywicy wylana na beton</td></tr>
+            <tr><th scope="row">Co dzieje się z czasem</th><td class="win" data-l="Beton polerowany">Nie ma powłoki, która mogłaby się złuszczyć</td><td data-l="Posadzka żywiczna">W ciągach komunikacyjnych może się ścierać i odspajać</td></tr>
+            <tr><th scope="row">Pielęgnacja</th><td class="win" data-l="Beton polerowany">Mop i woda, co jakiś czas odświeżenie połysku</td><td data-l="Posadzka żywiczna">Po zużyciu trzeba nałożyć nową warstwę</td></tr>
+            <tr><th scope="row">Wygląd</th><td class="win" data-l="Beton polerowany">Naturalny beton, od matu do wysokiego połysku</td><td data-l="Posadzka żywiczna">Jednolity kolor w dowolnym odcieniu</td></tr>
+            <tr><th scope="row">Kiedy lepszy wybór</th><td class="win" data-l="Beton polerowany">Domy, garaże, hale, magazyny i lokale, gdy liczy się trwałość</td><td data-l="Posadzka żywiczna">Gdy potrzebny jest konkretny kolor albo szczelna powłoka chemoodporna</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="vs-cta">
+        <p>Nie wiesz, co będzie lepsze u ciebie? Zrobimy bezpłatną próbę na twoim betonie.</p>
+        <a class="btn btn-accent" href="#wycena">Umów bezpłatną próbę</a>
       </div>
     </div>
   </section>
@@ -556,22 +774,59 @@ footer a{margin-left:auto}
     </div>
   </section>
 
-  <section class="dark contact" id="kontakt">
+  <section class="dark contact" id="kontakt" aria-labelledby="kontakt-h">
     <div class="wrap">
-      <div>
-        <h2 class="h2" style="margin-bottom:24px">Zadzwoń albo zostaw numer w wycenie</h2>
+      <div class="c-left">
+        <h2 id="kontakt-h" class="h2">Zobacz efekt na swojej posadzce, za darmo</h2>
+        <p class="c-sub">Zostaw numer, a oddzwonimy i umówimy bezpłatną próbę polerowania. Wolisz zadzwonić od razu?</p>
         <a class="big" href="tel:+48726180668" data-track="phone_contact">726 180 668</a>
-        <p>Działamy od 2009 roku.</p>
-        <a class="btn btn-accent" href="#wycena">Przejdź do wyceny</a>
+
       </div>
-      <address>
-        <span>Firma</span><span>LIMAR</span>
-        <span>Adres</span><span>ul. Sokólska 19<br>15-865 Białystok</span>
-        <span>E-mail</span><a href="mailto:limar@polerowaniebetonu.com">limar@polerowaniebetonu.com</a>
-        <span>Zasięg</span><span>cała Polska</span>
-        <span>NIP</span><span>542-269-67-07</span>
-        <span>Profile</span><span><a href="https://www.instagram.com/polerowaniebetonu/">Instagram</a>, <a href="https://www.facebook.com/profile.php?id=61557315000533">Facebook</a></span>
-      </address>
+
+      <div class="quote c-form" id="wycena-dol">
+        <form class="lead-form-2" novalidate>
+          <div class="q-head"><span>Bezpłatna wycena i próba</span><span>30 sekund</span></div>
+          <div class="q-body">
+            <fieldset>
+              <legend class="lbl">Co mamy wypolerować?</legend>
+              <div class="pills">
+                <label><input type="radio" name="segment" value="dom" checked><span>Dom i garaż</span></label>
+                <label><input type="radio" name="segment" value="hala"><span>Hala i magazyn</span></label>
+                <label><input type="radio" name="segment" value="lokal"><span>Lokal</span></label>
+                <label><input type="radio" name="segment" value="kamien"><span>Lastryko i marmur</span></label>
+              </div>
+            </fieldset>
+            <label class="lbl" for="phone2" style="margin-top:20px">Numer telefonu <span class="opt">(wymagane)</span></label>
+            <div class="tel-wrap">
+              <input id="phone2" name="phone" type="tel" inputmode="tel" autocomplete="tel" autocorrect="off" placeholder="np. 600 123 456" aria-describedby="phone2-err" required>
+              <svg class="ok" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E7B3A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            </div>
+            <p class="err" id="phone2-err" role="alert" hidden>Wpisz 9 cyfr numeru, np. 600 123 456.</p>
+            <input class="hp" type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input type="hidden" name="gclid"><input type="hidden" name="gbraid"><input type="hidden" name="wbraid">
+            <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_term"><input type="hidden" name="utm_content">
+            <input type="hidden" name="page" class="f-page">
+            <button class="btn btn-accent submit" type="submit">Odbierz bezpłatną wycenę</button>
+            <p class="err send-err" role="alert" hidden>Nie udało się wysłać formularza. Zadzwoń: <a href="tel:+48726180668" style="color:#fff">726 180 668</a></p>
+            <p class="legal">Bez zobowiązań. Wysyłając, zgadzasz się na kontakt w sprawie wyceny (<a href="/polityka-prywatnosci/">polityka prywatności</a>).</p>
+          </div>
+        </form>
+        <div class="done done-2" role="status" tabindex="-1" hidden>
+          <svg class="done-check" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="#FF7A1A" stroke-width="3"/><path d="M19 33l9 9 17-19" fill="none" stroke="#FF7A1A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h2>Dziękujemy, mamy zgłoszenie</h2>
+          <p>Oddzwonimy na numer <strong class="done-phone" style="color:#fff"></strong> z numeru 726 180 668 i umówimy bezpłatną próbę.</p>
+        </div>
+      </div>
+      <div class="c-addr">
+        <address>
+          <span>Firma</span><span>LIMAR, od 2009 roku</span>
+          <span>Adres</span><span>ul. Sokólska 19, 15-865 Białystok</span>
+          <span>E-mail</span><a href="mailto:limar@polerowaniebetonu.com">limar@polerowaniebetonu.com</a>
+          <span>Zasięg</span><span>cała Polska</span>
+          <span>NIP</span><span>542-269-67-07</span>
+          <span>Profile</span><span><a href="https://www.instagram.com/polerowaniebetonu/">Instagram</a>, <a href="https://www.facebook.com/profile.php?id=61557315000533">Facebook</a></span>
+        </address>
+      </div>
     </div>
   </section>
 </main>
@@ -659,49 +914,71 @@ var LIMAR_CONFIG = {
   ['gclid', 'gbraid', 'wbraid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach(function (k) {
     var v = params.get(k);
     try { if (v) sessionStorage.setItem('limar_' + k, v); else v = sessionStorage.getItem('limar_' + k); } catch (e) {}
-    var f = document.querySelector('input[name="' + k + '"]');
-    if (f && v) f.value = v;
+    if (v) $$('input[name="' + k + '"]').forEach(function (f) { f.value = v; });
   });
-  $('#f-page').value = location.href.split('#')[0];
+  $$('#f-page, .f-page').forEach(function (f) { f.value = location.href.split('#')[0]; });
   /* ?seg=hala: tekst pod grupę reklam i od razu krok 2 */
   var urlSeg = params.get('seg');
   if (NAMES[urlSeg]) { $('#lead').textContent = LEADS[urlSeg]; setSeg(urlSeg, false); goStep(2, false); }
 
-  /* telefon: walidacja po wyjściu z pola i przy wysyłce, potwierdzenie gdy poprawny */
-  var form = $('#lead-form'), phone = $('#phone'), tel = $('.tel-wrap');
-  function digits() { var d = phone.value.replace(/\D/g, ''); if (d.length === 11 && d.indexOf('48') === 0) d = d.slice(2); return d; }
-  function showErr(bad) { phone.setAttribute('aria-invalid', String(bad)); $('#phone-err').hidden = !bad; }
-  phone.addEventListener('blur', function () { if (phone.value) showErr(digits().length !== 9); });
-  phone.addEventListener('input', function () {
-    var ok = digits().length === 9;
-    tel.classList.toggle('valid', ok);
-    if (ok && phone.getAttribute('aria-invalid') === 'true') showErr(false);
-  });
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (!state.seg) { goStep(1, true); return; }
-    if (digits().length !== 9) { showErr(true); phone.focus(); return; }
-    var btn = form.querySelector('.submit');
+  /* telefon: wspólna walidacja dla obu formularzy */
+  function bindPhone(input, errEl) {
+    var wrap = input.parentNode;
+    function digits() { var d = input.value.replace(/\D/g, ''); if (d.length === 11 && d.indexOf('48') === 0) d = d.slice(2); return d; }
+    function showErr(bad) { input.setAttribute('aria-invalid', String(bad)); errEl.hidden = !bad; }
+    input.addEventListener('blur', function () { if (input.value) showErr(digits().length !== 9); });
+    input.addEventListener('input', function () {
+      var ok = digits().length === 9;
+      wrap.classList.toggle('valid', ok);
+      if (ok && input.getAttribute('aria-invalid') === 'true') showErr(false);
+    });
+    return { digits: digits, showErr: showErr };
+  }
+  function sendLead(form, btn, label, errEl, data, location, onOk) {
     btn.setAttribute('aria-busy', 'true'); btn.disabled = true; btn.textContent = 'Wysyłamy…';
-    $('#send-err').hidden = true;
-    var data = {};
-    new FormData(form).forEach(function (v, k) { data[k] = v; });
-    data.phone = '+48' + digits();
+    errEl.hidden = true;
     data.consent = 'tak';
+    data.form_location = location;
     fetch(LIMAR_CONFIG.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (res) {
         if (!res || !res.ok) throw new Error('bad');
-        window.dataLayer.push({ event: 'generate_lead', lead_source: 'formularz_wycena', segment: data.segment, area_m2: data.area || '', user_data: { phone_number: data.phone } });
-        $('#done-phone').textContent = digits().replace(/(\d{3})(\d{3})(\d{3})/, '$1 $2 $3');
-        form.hidden = true;
-        var done = $('#done'); done.hidden = false; done.focus();
+        window.dataLayer.push({ event: 'generate_lead', lead_source: 'formularz_wycena', form_location: location, segment: data.segment, area_m2: data.area || '', user_data: { phone_number: data.phone } });
+        onOk();
       })
       .catch(function () {
-        $('#send-err').hidden = false;
-        btn.removeAttribute('aria-busy'); btn.disabled = false; btn.textContent = 'Odbierz bezpłatną wycenę';
+        errEl.hidden = false;
+        btn.removeAttribute('aria-busy'); btn.disabled = false; btn.textContent = label;
       });
+  }
+  function formData(form) { var d = {}; new FormData(form).forEach(function (v, k) { d[k] = v; }); return d; }
+  function pretty(d) { return d.replace(/(\d{3})(\d{3})(\d{3})/, '$1 $2 $3'); }
+
+  /* formularz w hero */
+  var form = $('#lead-form'), p1 = bindPhone($('#phone'), $('#phone-err'));
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!state.seg) { goStep(1, true); return; }
+    if (p1.digits().length !== 9) { p1.showErr(true); $('#phone').focus(); return; }
+    var data = formData(form); data.phone = '+48' + p1.digits();
+    sendLead(form, form.querySelector('.submit'), 'Odbierz bezpłatną wycenę', $('#send-err'), data, 'hero', function () {
+      $('#done-phone').textContent = pretty(p1.digits());
+      form.hidden = true;
+      var done = $('#done'); done.hidden = false; done.focus();
+    });
+  });
+
+  /* formularz na dole strony */
+  var form2 = $('.lead-form-2'), p2 = bindPhone($('#phone2'), $('#phone2-err'));
+  form2.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (p2.digits().length !== 9) { p2.showErr(true); $('#phone2').focus(); return; }
+    var data = formData(form2); data.phone = '+48' + p2.digits();
+    sendLead(form2, form2.querySelector('.submit'), 'Odbierz bezpłatną wycenę', form2.querySelector('.send-err'), data, 'dol_strony', function () {
+      $('.done-2 .done-phone').textContent = pretty(p2.digits());
+      form2.hidden = true;
+      var done = $('.done-2'); done.hidden = false; done.focus();
+    });
   });
 
   /* kliknięcia w telefon do analityki */
@@ -709,10 +986,14 @@ var LIMAR_CONFIG = {
     a.addEventListener('click', function () { window.dataLayer.push({ event: 'phone_click', click_location: a.getAttribute('data-track') || 'inne' }); });
   });
 
-  /* pasek na telefonie: chowa się, gdy formularz jest na ekranie */
-  var mbar = $('.mbar');
+  /* pasek na telefonie: chowa się, gdy któryś formularz jest na ekranie */
+  var mbar = $('.mbar'), vis = {};
   if ('IntersectionObserver' in window && mbar) {
-    new IntersectionObserver(function (en) { mbar.classList.toggle('hide', en[0].isIntersecting); }, { threshold: 0.15 }).observe($('#wycena'));
+    var mio = new IntersectionObserver(function (en) {
+      en.forEach(function (e) { vis[e.target.id] = e.isIntersecting; });
+      mbar.classList.toggle('hide', Object.keys(vis).some(function (k) { return vis[k]; }));
+    }, { threshold: 0.15 });
+    mio.observe($('#wycena')); mio.observe($('#wycena-dol'));
   }
 
   /* przed/po */
@@ -739,8 +1020,8 @@ var LIMAR_CONFIG = {
 
   /* pojawianie się sekcji przy przewijaniu */
   if (!reduce && 'IntersectionObserver' in window) {
-    var groups = ['.ba-sec .h2', '.ba-sec > p', '.ba', '.test > div', '.test figure', '.rev-top > *', '.rev-grid .rev', '.svc .h2', '.svc-row', '.svc-note',
-      '.proj-head > *', '.pgrid figure', '.mid-cta', '.vs .wrap > div:first-child', '.layers > div', '.faq > div:first-child', '.faq-list details', '.contact .wrap > *'];
+    var groups = ['.ba-sec .h2', '.ba-sec > p', '.ba', '.test > div', '.test figure', '.rev-head > *', '.svc-head > *', '.svc-wrap', '.svc-extra li',
+      '.proj-head > *', '.pgrid figure', '.mid-cta', '.vs-head > *', '.vs-switch', '.vs-stage', '.vs-table-wrap', '.vs-cta', '.faq > div:first-child', '.faq-list details', '.c-left', '.c-form', '.c-addr'];
     var io = new IntersectionObserver(function (en) {
       en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
@@ -774,6 +1055,120 @@ var LIMAR_CONFIG = {
     }, { threshold: 0.6 });
     hintIo.observe(ba);
   }
+
+
+  /* opinie: slider z autoplayem */
+  (function () {
+    var sec = $('.reviews'), track = $('.sl-track'), cards = $$('.rcard', track), dotsBox = $('.sl-dots'), pauseBtn = $('.sl-pause');
+    var idx = 0, timer = null, hover = false, inView = false, userPaused = reduce, DELAY = 6000;
+    cards.forEach(function (c, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('aria-label', 'Opinia ' + (i + 1) + ' z ' + cards.length);
+      b.appendChild(document.createElement('i'));
+      b.addEventListener('click', function () { go(i, true); });
+      dotsBox.appendChild(b);
+    });
+    var dots = $$('button', dotsBox);
+    function maxIdx() {
+      var last = cards.length - 1;
+      for (var i = 0; i < cards.length; i++) { if (cards[i].offsetLeft - cards[0].offsetLeft >= track.scrollWidth - track.clientWidth - 2) return i; }
+      return last;
+    }
+    function mark(i) {
+      idx = i;
+      dots.forEach(function (d, k) { d.classList.toggle('on', k === i); d.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+      var on = dots[i]; if (on) { var bar = on.querySelector('i'); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; }
+    }
+    function go(i, user) {
+      var n = cards.length; i = (i + n) % n;
+      if (i > maxIdx()) i = user ? maxIdx() : 0;
+      track.scrollTo({ left: cards[i].offsetLeft - cards[0].offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+      mark(i); schedule();
+    }
+    function playing() { return !userPaused && !hover && inView; }
+    function schedule() {
+      clearTimeout(timer);
+      sec.classList.toggle('slider-paused', !playing());
+      sec.classList.toggle('sl-stopped', userPaused);
+      if (playing()) timer = setTimeout(function () { go(idx + 1, false); }, DELAY);
+    }
+    var st;
+    track.addEventListener('scroll', function () {
+      clearTimeout(st);
+      st = setTimeout(function () {
+        var x = track.scrollLeft, best = 0, bd = 1e9;
+        cards.forEach(function (c, i) { var d = Math.abs(c.offsetLeft - cards[0].offsetLeft - x); if (d < bd) { bd = d; best = i; } });
+        if (best !== idx) { mark(best); schedule(); }
+      }, 120);
+    }, { passive: true });
+    $('.sl-prev').addEventListener('click', function () { go(idx - 1, true); });
+    $('.sl-next').addEventListener('click', function () { go(idx + 1, true); });
+    [track, $('.slider-nav')].forEach(function (el) {
+      el.addEventListener('mouseenter', function () { hover = true; schedule(); });
+      el.addEventListener('mouseleave', function () { hover = false; schedule(); });
+    });
+    track.addEventListener('focusin', function () { hover = true; schedule(); });
+    track.addEventListener('focusout', function () { hover = false; schedule(); });
+    track.addEventListener('touchstart', function () { userPaused = true; pauseBtn.setAttribute('aria-pressed', 'true'); pauseBtn.textContent = 'Wznów'; schedule(); }, { passive: true });
+    track.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1, true); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1, true); } });
+    pauseBtn.addEventListener('click', function () {
+      userPaused = !userPaused;
+      pauseBtn.setAttribute('aria-pressed', String(userPaused));
+      pauseBtn.textContent = userPaused ? 'Wznów' : 'Zatrzymaj';
+      schedule();
+    });
+    if (reduce) { pauseBtn.hidden = true; }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) {
+        inView = en[0].isIntersecting;
+        if (inView) $('.rev-score').classList.add('in');
+        schedule();
+      }, { threshold: 0.35 }).observe(sec);
+    } else { inView = true; $('.rev-score').classList.add('in'); }
+    mark(0); schedule();
+  })();
+
+  /* co polerujemy: zakładki */
+  (function () {
+    var tabs = $$('.svc-tabs [role="tab"]');
+    function select(t, focus) {
+      tabs.forEach(function (x) {
+        var on = x === t, panel = document.getElementById(x.getAttribute('aria-controls'));
+        x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1;
+        panel.hidden = !on; panel.classList.toggle('on', on);
+      });
+      if (focus) t.focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(t); });
+      t.addEventListener('mouseenter', function () { if (window.matchMedia('(hover: hover) and (min-width: 761px)').matches) select(t); });
+      t.addEventListener('keydown', function (e) {
+        var k = e.key, n = tabs.length, j = null;
+        if (k === 'ArrowDown' || k === 'ArrowRight') j = (i + 1) % n;
+        if (k === 'ArrowUp' || k === 'ArrowLeft') j = (i - 1 + n) % n;
+        if (k === 'Home') j = 0; if (k === 'End') j = n - 1;
+        if (j !== null) { e.preventDefault(); select(tabs[j], true); }
+      });
+    });
+  })();
+
+  /* beton czy żywica: przełącznik */
+  (function () {
+    var stage = $('.vs-stage'), btns = $$('.vs-switch [role="tab"]');
+    function set(mode, focus) {
+      stage.setAttribute('data-mode', mode);
+      btns.forEach(function (b) { var on = b.getAttribute('data-vs') === mode; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); if (on) stage.setAttribute('aria-labelledby', b.id); });
+      $$('.xs-cap [data-pol]').forEach(function (el) { el.textContent = el.getAttribute('data-' + mode); });
+      $('[data-pol-list]').hidden = mode !== 'pol';
+      $('[data-zyw-list]').hidden = mode !== 'zyw';
+    }
+    btns.forEach(function (b, i) {
+      b.addEventListener('click', function () { set(b.getAttribute('data-vs')); });
+      b.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); set(btns[(i + 1) % 2].getAttribute('data-vs'), true); }
+      });
+    });
+  })();
 
   /* galeria */
   var shots = $$('.zoom').map(function (b) { var i = b.querySelector('img'); return { src: i.getAttribute('src'), alt: i.getAttribute('alt'), cap: b.parentNode.querySelector('figcaption').textContent }; });
