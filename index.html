@@ -11,6 +11,7 @@
 <meta property="og:image" content="img/beton-polerowany-hol.jpg">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#121314">
+<script>document.documentElement.classList.add("js")</script>
 
 <!-- Google Tag Manager: wklej tu kod GTM (head). Formularz wysyła do dataLayer zdarzenie "generate_lead". -->
 
@@ -112,11 +113,6 @@ button,input{font-family:inherit}
 .done .btn{margin-top:16px;min-height:52px;border:1px solid #5A5C60;background:transparent;color:#fff;font-weight:600}
 
 /* clients */
-.clients{padding-top:40px;padding-bottom:56px}
-.clients h2{font-family:Barlow,sans-serif;font-size:16px;font-weight:600;color:var(--muted);letter-spacing:0;margin-bottom:16px}
-.logos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:1px;background:#fff;border:1px solid var(--line)}
-.logos li{background:#fff;height:72px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1px var(--line)}
-.logos img{max-height:34px;max-width:78%;width:auto;height:auto}
 
 /* free test */
 .dark{background:var(--ink);color:#fff}
@@ -227,6 +223,76 @@ button,input{font-family:inherit}
 footer .wrap{padding-top:24px;padding-bottom:104px;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 24px}
 footer a{margin-left:auto}
 
+/* clients marquee */
+.clients{padding:40px 0 56px}
+.clients-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+.clients h2{font-family:Barlow,sans-serif;font-size:16px;font-weight:600;color:var(--muted);letter-spacing:0}
+.marquee-toggle{min-height:44px;padding:0 4px;background:transparent;border:0;color:var(--muted);font-size:14px;text-decoration:underline;cursor:pointer}
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.logos-track{list-style:none;margin:0;padding:0;display:flex;width:max-content;animation:marquee 45s linear infinite}
+.marquee:hover .logos-track,.marquee.paused .logos-track{animation-play-state:paused}
+.logos-track li{flex:0 0 auto;width:210px;height:88px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--line)}
+.logos-track img{max-height:38px;max-width:74%;width:auto;height:auto;filter:grayscale(1);opacity:.7;transition:filter .3s,opacity .3s}
+.logos-track li:hover img{filter:none;opacity:1}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* motion */
+.btn{position:relative;overflow:hidden;transition:background .2s,transform .15s}
+.btn:active{transform:scale(.98)}
+.btn-accent::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s}
+.btn-accent:hover::after{transform:translateX(120%)}
+.top{transition:box-shadow .25s}
+.top.scrolled{box-shadow:0 6px 20px rgba(18,19,20,.08)}
+.top .wrap{transition:height .25s}
+.top.scrolled .wrap{height:60px}
+.hero-photo{overflow:hidden}
+.hero-photo img{animation:kenburns 22s ease-in-out infinite alternate;transform-origin:center 60%}
+.hero-photo::after{content:"";position:absolute;top:0;bottom:0;left:0;width:35%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:translateX(-150%) skewX(-18deg);animation:shine 7s ease-in-out 1.2s infinite;pointer-events:none}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.07)}}
+@keyframes shine{0%{transform:translateX(-150%) skewX(-18deg)}45%,100%{transform:translateX(400%) skewX(-18deg)}}
+.js .intro{animation:rise .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.q-body.enter{animation:stepIn .35s cubic-bezier(.2,.7,.2,1) both}
+.q-body.enter-back{animation:stepBack .35s cubic-bezier(.2,.7,.2,1) both}
+@keyframes stepIn{from{opacity:0;transform:translateX(32px)}to{opacity:1;transform:none}}
+@keyframes stepBack{from{opacity:0;transform:translateX(-32px)}to{opacity:1;transform:none}}
+.js .tiles button{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+.js .tiles button:nth-child(1){animation-delay:.35s}.js .tiles button:nth-child(2){animation-delay:.42s}.js .tiles button:nth-child(3){animation-delay:.49s}.js .tiles button:nth-child(4){animation-delay:.56s}
+.tiles button{transition:border-color .2s,background .2s,transform .15s}
+.tiles button:hover{background:#26282B}
+.tiles button svg{transition:transform .2s}
+.tiles button:hover svg{transform:translateX(4px)}
+.tiles button:active{transform:scale(.985)}
+.done-check{display:block;margin-bottom:16px}
+.done-check circle{stroke-dasharray:183;stroke-dashoffset:183;animation:draw .6s ease-out forwards}
+.done-check path{stroke-dasharray:40;stroke-dashoffset:40;animation:draw .4s .5s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.done:not([hidden]){animation:stepIn .4s ease both}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.zoom{overflow:hidden}
+.zoom img{transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.zoom:hover img{transform:scale(1.04)}
+.lightbox[open]{animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.svc-row a{background:linear-gradient(var(--accent),var(--accent)) no-repeat 0 100%/0 2px;text-decoration:none;transition:background-size .3s}
+.svc-row a:hover{background-size:100% 2px;color:var(--ink)}
+.faq-list summary::after{transition:transform .25s,background .25s,color .25s}
+.faq-list details[open] summary::after{transform:rotate(180deg)}
+:root{interpolate-size:allow-keywords}
+.faq-list details::details-content{height:0;overflow:clip;transition:height .35s ease,content-visibility .35s allow-discrete}
+.faq-list details[open]::details-content{height:auto}
+.ba-knob{transition:transform .2s}
+.ba:hover .ba-knob{transform:translate(-50%,-50%) scale(1.08)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv{opacity:1;transform:none}
+  .logos-track{width:auto;flex-wrap:wrap}
+  .logos-track li[aria-hidden]{display:none}
+  .marquee{-webkit-mask-image:none;mask-image:none}
+  .marquee-toggle{display:none}
+}
+
 /* mobile */
 .mbar{display:none}
 @media (max-width:900px){
@@ -251,6 +317,8 @@ footer a{margin-left:auto}
   .mbar a{flex:1;height:60px;display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font-weight:600}
   .mbar a+a{flex:1.4;background:var(--accent);color:var(--ink);font-weight:700}
   .faq-list p{padding-right:0}
+  .logos-track li{width:150px;height:72px}
+  .logos-track{animation-duration:35s}
 }
 </style>
 </head>
@@ -271,11 +339,11 @@ footer a{margin-left:auto}
 <main>
   <section class="wrap hero">
     <div class="h-text">
-      <h1>Polerowanie betonu, lastryko i marmuru</h1>
-      <p class="lead" id="lead">Szlif, polerowanie i impregnacja posadzek w domach, halach, lokalach i na klatkach schodowych. Przed zleceniem polerujemy fragment twojej posadzki za darmo, żebyś zobaczył efekt na własnym betonie.</p>
+      <h1 class="intro">Polerowanie betonu, lastryko i marmuru</h1>
+      <p class="lead intro" id="lead" style="--d:.1s">Szlif, polerowanie i impregnacja posadzek w domach, halach, lokalach i na klatkach schodowych. Przed zleceniem polerujemy fragment twojej posadzki za darmo, żebyś zobaczył efekt na własnym betonie.</p>
     </div>
 
-    <div class="quote h-form" id="wycena">
+    <div class="quote h-form intro" id="wycena" style="--d:.2s">
       <form id="lead-form" novalidate>
         <div class="q-head"><span>Bezpłatna wycena i próba</span><span id="q-step">Krok 1 z 2</span></div>
         <div class="q-bar"><div id="q-bar"></div></div>
@@ -316,6 +384,7 @@ footer a{margin-left:auto}
       </form>
 
       <div class="done" id="done" role="status" tabindex="-1" hidden>
+        <svg class="done-check" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="#FF7A1A" stroke-width="3"/><path d="M19 33l9 9 17-19" fill="none" stroke="#FF7A1A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <h2>Dziękujemy, mamy zgłoszenie</h2>
         <p>Oddzwonimy na numer <strong id="done-phone" style="color:#fff"></strong> z numeru 726 180 668.</p>
         <p>Dopytamy o posadzkę i umówimy bezpłatną próbę polerowania.</p>
@@ -323,7 +392,7 @@ footer a{margin-left:auto}
       </div>
     </div>
 
-    <div class="h-media">
+    <div class="h-media intro" style="--d:.3s">
       <ul class="proof">
         <li><span aria-hidden="true" class="stars">★★★★★</span> <b>5/5</b> w opiniach Google</li>
         <li><b>Od 2009</b> roku na rynku</li>
@@ -336,21 +405,37 @@ footer a{margin-left:auto}
     </div>
   </section>
 
-  <section class="wrap clients" aria-labelledby="klienci">
-    <h2 id="klienci">Zaufali nam m.in.</h2>
-    <ul class="logos">
-      <li><img src="img/klienci/skanska.png" alt="Skanska" width="181" height="49" loading="lazy"></li>
-      <li><img src="img/klienci/nbp.png" alt="Narodowy Bank Polski" width="191" height="49" loading="lazy"></li>
-      <li><img src="img/klienci/pekao.png" alt="Bank Pekao" width="183" height="49" loading="lazy"></li>
-      <li><img src="img/klienci/panova.png" alt="Panova" width="186" height="49" loading="lazy"></li>
-      <li><img src="img/klienci/pks-nova.png" alt="PKS Nova" width="176" height="49" loading="lazy"></li>
-      <li><img src="img/klienci/fadbet.jpg" alt="Fadbet S.A. Białystok" width="140" height="49" loading="lazy"></li>
-      <li><img src="img/klienci/rs-budownictwo.png" alt="RS Budownictwo" width="89" height="49" loading="lazy"></li>
-      <li><img src="img/klienci/remontdom.png" alt="Remontdom" width="154" height="49" loading="lazy"></li>
-      <li><img src="img/klienci/big.png" alt="BIG Zarządzanie Nieruchomościami" width="147" height="49" loading="lazy"></li>
-      <li><img src="img/klienci/inwestklima.png" alt="InwestKlima" width="172" height="49" loading="lazy"></li>
-      <li><img src="img/klienci/przedszkole-71.png" alt="Przedszkole Samorządowe nr 71" width="193" height="49" loading="lazy"></li>
-    </ul>
+  <section class="clients" aria-labelledby="klienci">
+    <div class="wrap clients-head">
+      <h2 id="klienci">Zaufali nam m.in.</h2>
+      <button type="button" class="marquee-toggle" aria-pressed="false">Zatrzymaj przewijanie</button>
+    </div>
+    <div class="marquee">
+      <ul class="logos-track">
+        <li><img src="img/klienci/skanska.png" alt="Skanska" width="181" height="49" loading="lazy"></li>
+        <li><img src="img/klienci/nbp.png" alt="Narodowy Bank Polski" width="191" height="49" loading="lazy"></li>
+        <li><img src="img/klienci/pekao.png" alt="Bank Pekao" width="183" height="49" loading="lazy"></li>
+        <li><img src="img/klienci/panova.png" alt="Panova" width="186" height="49" loading="lazy"></li>
+        <li><img src="img/klienci/pks-nova.png" alt="PKS Nova" width="176" height="49" loading="lazy"></li>
+        <li><img src="img/klienci/fadbet.jpg" alt="Fadbet S.A. Białystok" width="140" height="49" loading="lazy"></li>
+        <li><img src="img/klienci/rs-budownictwo.png" alt="RS Budownictwo" width="89" height="49" loading="lazy"></li>
+        <li><img src="img/klienci/remontdom.png" alt="Remontdom" width="154" height="49" loading="lazy"></li>
+        <li><img src="img/klienci/big.png" alt="BIG Zarządzanie Nieruchomościami" width="147" height="49" loading="lazy"></li>
+        <li><img src="img/klienci/inwestklima.png" alt="InwestKlima" width="172" height="49" loading="lazy"></li>
+        <li><img src="img/klienci/przedszkole-71.png" alt="Przedszkole Samorządowe nr 71" width="193" height="49" loading="lazy"></li>
+        <li aria-hidden="true"><img src="img/klienci/skanska.png" alt="" width="181" height="49" loading="lazy"></li>
+        <li aria-hidden="true"><img src="img/klienci/nbp.png" alt="" width="191" height="49" loading="lazy"></li>
+        <li aria-hidden="true"><img src="img/klienci/pekao.png" alt="" width="183" height="49" loading="lazy"></li>
+        <li aria-hidden="true"><img src="img/klienci/panova.png" alt="" width="186" height="49" loading="lazy"></li>
+        <li aria-hidden="true"><img src="img/klienci/pks-nova.png" alt="" width="176" height="49" loading="lazy"></li>
+        <li aria-hidden="true"><img src="img/klienci/fadbet.jpg" alt="" width="140" height="49" loading="lazy"></li>
+        <li aria-hidden="true"><img src="img/klienci/rs-budownictwo.png" alt="" width="89" height="49" loading="lazy"></li>
+        <li aria-hidden="true"><img src="img/klienci/remontdom.png" alt="" width="154" height="49" loading="lazy"></li>
+        <li aria-hidden="true"><img src="img/klienci/big.png" alt="" width="147" height="49" loading="lazy"></li>
+        <li aria-hidden="true"><img src="img/klienci/inwestklima.png" alt="" width="172" height="49" loading="lazy"></li>
+        <li aria-hidden="true"><img src="img/klienci/przedszkole-71.png" alt="" width="193" height="49" loading="lazy"></li>
+      </ul>
+    </div>
   </section>
 
   <section class="dark">
@@ -527,9 +612,13 @@ var LIMAR_CONFIG = {
 
   /* kroki formularza */
   function goStep(n, focus) {
+    var prev = state.step;
     state.step = n;
     $('#step1').hidden = n !== 1;
     $('#step2').hidden = n !== 2;
+    var panel = $(n === 1 ? '#step1' : '#step2');
+    panel.classList.remove('enter', 'enter-back'); void panel.offsetWidth;
+    if (focus) panel.classList.add(n >= prev ? 'enter' : 'enter-back');
     $('#q-step').textContent = 'Krok ' + n + ' z 2';
     $('#q-bar').style.width = n === 1 ? '50%' : '100%';
     if (focus) (n === 2 ? $('#phone') : $('#step1-h')).focus({ preventScroll: true });
@@ -605,7 +694,7 @@ var LIMAR_CONFIG = {
       .then(function (res) {
         if (!res || !res.ok) throw new Error('bad');
         window.dataLayer.push({ event: 'generate_lead', lead_source: 'formularz_wycena', segment: data.segment, area_m2: data.area || '', user_data: { phone_number: data.phone } });
-        $('#done-phone').textContent = phone.value;
+        $('#done-phone').textContent = digits().replace(/(\d{3})(\d{3})(\d{3})/, '$1 $2 $3');
         form.hidden = true;
         var done = $('#done'); done.hidden = false; done.focus();
       })
@@ -630,6 +719,61 @@ var LIMAR_CONFIG = {
   var ba = $('#ba'), baRange = $('.ba-range', ba);
   function setBa() { ba.style.setProperty('--pos', baRange.value + '%'); }
   baRange.addEventListener('input', setBa); setBa();
+
+
+  /* ===== ruch ===== */
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* logotypy: pauza dla dostępności */
+  var mq = $('.marquee'), mt = $('.marquee-toggle');
+  mt.addEventListener('click', function () {
+    var p = mq.classList.toggle('paused');
+    mt.setAttribute('aria-pressed', String(p));
+    mt.textContent = p ? 'Wznów przewijanie' : 'Zatrzymaj przewijanie';
+  });
+
+  /* header po przewinięciu */
+  var top = $('.top');
+  function onScroll() { top.classList.toggle('scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* pojawianie się sekcji przy przewijaniu */
+  if (!reduce && 'IntersectionObserver' in window) {
+    var groups = ['.ba-sec .h2', '.ba-sec > p', '.ba', '.test > div', '.test figure', '.rev-top > *', '.rev-grid .rev', '.svc .h2', '.svc-row', '.svc-note',
+      '.proj-head > *', '.pgrid figure', '.mid-cta', '.vs .wrap > div:first-child', '.layers > div', '.faq > div:first-child', '.faq-list details', '.contact .wrap > *'];
+    var io = new IntersectionObserver(function (en) {
+      en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    groups.forEach(function (sel) {
+      $$(sel).forEach(function (el, i) { el.classList.add('rv'); el.style.setProperty('--d', Math.min(i, 5) * 0.08 + 's'); io.observe(el); });
+    });
+  }
+
+  /* przed/po: krótka podpowiedź, że suwak się przesuwa */
+  var touched = false;
+  ['pointerdown', 'keydown', 'input'].forEach(function (ev) { baRange.addEventListener(ev, function () { touched = true; }); });
+  if (!reduce && 'IntersectionObserver' in window) {
+    var hintIo = new IntersectionObserver(function (en) {
+      if (!en[0].isIntersecting) return;
+      hintIo.disconnect();
+      var keys = [[0, 50], [700, 70], [1500, 32], [2200, 50]], t0 = null;
+      function val(t) {
+        for (var k = 1; k < keys.length; k++) {
+          if (t <= keys[k][0]) { var a = keys[k - 1], b = keys[k], x = (t - a[0]) / (b[0] - a[0]); x = x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; return a[1] + (b[1] - a[1]) * x; }
+        }
+        return 50;
+      }
+      function step(ts) {
+        if (touched) return;
+        if (!t0) t0 = ts;
+        var t = ts - t0, v = val(t);
+        baRange.value = v; setBa();
+        if (t < 2200) requestAnimationFrame(step);
+      }
+      setTimeout(function () { requestAnimationFrame(step); }, 400);
+    }, { threshold: 0.6 });
+    hintIo.observe(ba);
+  }
 
   /* galeria */
   var shots = $$('.zoom').map(function (b) { var i = b.querySelector('img'); return { src: i.getAttribute('src'), alt: i.getAttribute('alt'), cap: b.parentNode.querySelector('figcaption').textContent }; });
