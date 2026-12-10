@@ -59,58 +59,59 @@ button,input{font-family:inherit}
 .top .btn{min-height:48px;font-weight:600;font-size:16px}
 
 /* hero */
-.hero{display:flex;flex-wrap:wrap;gap:56px;padding-top:48px;padding-bottom:72px}
-.hero-copy{flex:1 1 540px;min-width:0}
-.tabs{display:flex;flex-wrap:wrap;border-bottom:2px solid var(--ink);margin-bottom:40px}
-.tabs button{min-height:48px;padding:0 18px;border:0;background:transparent;color:var(--ink);font-size:16px;font-weight:600;cursor:pointer;margin-bottom:-2px}
-.tabs button[aria-pressed="true"]{background:var(--ink);color:#fff}
-.hero h1{font-size:clamp(40px,5.4vw,72px);line-height:1}
-.lead{font-size:21px;margin:24px 0 0;max-width:580px}
-.hero-note{margin:16px 0 0;max-width:580px;color:var(--muted)}
-.hero-cta{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
-.hero-cta .btn{font-size:18px;padding:0 28px}
-.facts{margin:40px 0 0;display:flex;flex-wrap:wrap;gap:16px 48px}
-.facts dt{font-size:15px;color:#4A4C50}
-.facts dd{margin:0;font-family:'Zilla Slab',serif;font-weight:700;font-size:28px}
-.facts dd small{font-family:Barlow,sans-serif;font-size:16px;font-weight:500}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 420px;grid-template-areas:"text form" "media form";column-gap:56px;row-gap:28px;align-items:start;padding-top:40px;padding-bottom:64px}
+.h-text{grid-area:text}.h-form{grid-area:form;position:sticky;top:96px}.h-media{grid-area:media}
+.hero h1{font-size:clamp(36px,5vw,64px);line-height:1.02}
+.lead{font-size:clamp(18px,1.6vw,21px);margin:20px 0 0;max-width:560px}
+.proof{list-style:none;margin:0 0 24px;padding:0;display:flex;flex-wrap:wrap;gap:8px 28px;font-size:16px}
+.proof .stars{color:var(--accent-ink)}
+.hero-photo{margin:0;position:relative}
+.hero-photo img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center 30%}
+.hero-photo figcaption{position:absolute;left:0;bottom:0;background:var(--bg);padding:8px 16px 8px 0;font-size:14px;font-weight:600}
 
 /* form */
-.quote{flex:0 1 440px;min-width:0;width:100%;background:var(--ink);color:#fff;align-self:flex-start;padding:32px;scroll-margin-top:88px}
-.quote h2{font-size:30px;line-height:1.1;margin-bottom:6px}
-.quote .sub{margin:0 0 28px;color:var(--dark-muted);font-size:16px}
-.quote fieldset{border:0;margin:0;padding:0}
-.quote legend,.quote .lbl{display:block;font-weight:600;margin-bottom:10px;padding:0}
+.quote{background:var(--ink);color:#fff;scroll-margin-top:88px}
+.q-head{display:flex;justify-content:space-between;gap:12px;padding:16px 24px;border-bottom:1px solid #3A3C40;font-size:15px}
+.q-head span:first-child{font-weight:600}.q-head span+span{color:var(--dark-muted)}
+.q-bar{height:4px;background:#2A2C2F}.q-bar div{height:100%;width:50%;background:var(--accent);transition:width .3s}
+.q-body{padding:24px}
+.q-body h2{font-size:26px;line-height:1.15;margin-bottom:16px}
+.q-body h2:focus{outline:none}
+.tiles{display:flex;flex-direction:column;gap:8px}
+.tiles button{width:100%;min-height:64px;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#1E2022;color:#fff;border:1px solid #3A3C40;border-radius:0;cursor:pointer;text-align:left}
+.tiles button:hover,.tiles button.on{border-color:var(--accent)}
+.tiles b{display:block;font-size:17px}
+.tiles small{display:block;font-size:14px;color:var(--dark-muted);font-weight:500}
+.q-alt{margin:18px 0 0;font-size:15px;color:var(--dark-muted)}
+.q-alt a{color:#fff;font-weight:700}
+.chosen{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 14px;border:1px solid #3A3C40;margin-bottom:22px;font-size:15px}
+.chosen .muted{color:var(--dark-muted)}
+.chosen button{min-height:44px;padding:0 4px;background:transparent;border:0;color:#fff;text-decoration:underline;font-size:15px;cursor:pointer}
+.lbl{display:block;font-weight:600;margin-bottom:8px}
 .opt{font-weight:400;color:var(--dark-muted)}
-.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.chips button{min-height:52px;padding:8px 12px;text-align:left;font-size:16px;font-weight:600;line-height:1.2;cursor:pointer;background:transparent;color:#fff;border:1px solid #6A6C70;border-radius:0}
-.chips button:hover{border-color:#fff}
-.chips button[aria-pressed="true"]{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+.tel-wrap{position:relative}
+.tel-wrap input{width:100%;height:56px;background:#fff;color:var(--ink);padding:0 48px 0 16px;font-size:18px;border:0;border-radius:0}
+.tel-wrap .ok{position:absolute;right:16px;top:17px;display:none}
+.tel-wrap.valid .ok{display:block}
+.quote input[aria-invalid="true"]{outline:3px solid var(--err);outline-offset:0}
 .field-unit{display:flex;background:#fff}
 .field-unit input{flex:1;min-width:0;height:52px;border:0;padding:0 16px;font-size:18px;color:var(--ink);background:transparent;border-radius:0}
 .field-unit span{display:flex;align-items:center;padding:0 16px;color:#4A4C50;font-weight:600}
-.help{margin:6px 0 0;font-size:14px;color:var(--dark-muted)}
-.price{margin:24px 0;padding:18px 0;border-top:1px solid #3A3C40;border-bottom:1px solid #3A3C40}
-.price strong{display:block;font-family:'Zilla Slab',serif;font-size:32px;line-height:1.1;color:var(--accent);margin-top:4px}
-.price span{color:var(--dark-muted);font-size:15px}
-.quote input[type=tel]{width:100%;height:56px;background:#fff;color:var(--ink);padding:0 16px;font-size:18px;border:0;border-radius:0}
-.quote input[aria-invalid="true"]{outline:3px solid var(--err);outline-offset:0}
+.price{margin:14px 0 0;font-size:15px;color:var(--dark-muted)}
+.price strong{color:var(--accent)}
 .err{margin:8px 0 0;color:var(--err);font-size:15px;font-weight:600}
-.consent{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:#DADCDF;margin-top:18px;line-height:1.4;cursor:pointer}
-.consent input{width:22px;height:22px;margin:0;flex:0 0 auto;accent-color:var(--accent)}
-.consent a{color:#fff}
-.submit{width:100%;margin-top:20px;min-height:60px;font-size:18px}
+.submit{width:100%;margin-top:22px;min-height:60px;font-size:18px}
 .submit[aria-busy="true"]{opacity:.7;cursor:progress}
-.after{margin:14px 0 0;font-size:15px;color:var(--dark-muted)}
-.trust{margin:16px 0 0;padding-top:16px;border-top:1px solid #3A3C40;font-size:14px;color:var(--dark-muted)}
+.legal{margin:12px 0 0;font-size:14px;color:var(--dark-muted);line-height:1.45}
+.legal a{color:#fff}
 .hp{position:absolute;left:-9999px}
-.done h2{color:var(--accent);margin-bottom:12px}
+.done{padding:32px 24px}
+.done:focus{outline:none}
+.done h2{color:var(--accent);margin-bottom:12px;font-size:28px}
 .done p{margin:0 0 8px;color:#E2E4E6}
 .done .btn{margin-top:16px;min-height:52px;border:1px solid #5A5C60;background:transparent;color:#fff;font-weight:600}
 
-/* photo + clients */
-.hero-photo{margin:0 auto;max-width:1200px;position:relative}
-.hero-photo img{display:block;width:100%;height:clamp(240px,40vw,520px);object-fit:cover;object-position:center 30%}
-.hero-photo figcaption{position:absolute;left:0;bottom:0;background:var(--bg);padding:10px 24px 10px 0;font-size:15px;font-weight:600}
+/* clients */
 .clients{padding-top:40px;padding-bottom:56px}
 .clients h2{font-family:Barlow,sans-serif;font-size:16px;font-weight:600;color:var(--muted);letter-spacing:0;margin-bottom:16px}
 .logos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:1px;background:#fff;border:1px solid var(--line)}
@@ -228,12 +229,16 @@ footer a{margin-left:auto}
 
 /* mobile */
 .mbar{display:none}
+@media (max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"text" "form" "media";row-gap:24px;padding-top:28px}
+  .h-form{position:static}
+}
 @media (max-width:760px){
   .hidesm{display:none!important}
-  .hero{padding-top:32px;gap:40px}
-  .tabs{margin-bottom:28px;display:grid;grid-template-columns:1fr 1fr}
-  .tabs button{padding:0 12px}
-  .quote{padding:24px 20px}
+  .rev-grid{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;margin:48px -24px 0;padding:0 24px 8px;scroll-padding:0 24px}
+  .rev-grid>*{scroll-snap-align:start}
+  .q-body{padding:20px}
+  .q-head{padding:14px 20px}
   .pgrid{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:80%;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 -24px;padding:0 24px 8px;scroll-padding:0 24px}
   .pgrid figure{scroll-snap-align:start}
   .pgrid .wide{grid-column:auto}
@@ -241,7 +246,8 @@ footer a{margin-left:auto}
   .proj-head p::after{content:" Przesuń w bok, żeby zobaczyć kolejne."}
   .svc-row{grid-template-columns:1fr}
   .svc-row a{justify-self:start}
-  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
+  .mbar.hide{transform:translateY(110%)}
+  .mbar{transition:transform .25s;display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
   .mbar a{flex:1;height:60px;display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font-weight:600}
   .mbar a+a{flex:1.4;background:var(--accent);color:var(--ink);font-weight:700}
   .faq-list p{padding-right:0}
@@ -264,94 +270,71 @@ footer a{margin-left:auto}
 
 <main>
   <section class="wrap hero">
-    <div class="hero-copy">
-      <div class="tabs" role="group" aria-label="Rodzaj obiektu">
-        <button type="button" data-seg="dom" aria-pressed="true">Dom i garaż</button>
-        <button type="button" data-seg="hala" aria-pressed="false">Hala i magazyn</button>
-        <button type="button" data-seg="lokal" aria-pressed="false">Lokale</button>
-        <button type="button" data-seg="kamien" aria-pressed="false">Lastryko i marmur</button>
-      </div>
+    <div class="h-text">
       <h1>Polerowanie betonu, lastryko i marmuru</h1>
-      <p class="lead" id="lead" aria-live="polite">Szlifujemy i polerujemy wylewki w garażach, salonach i piwnicach. Po impregnacji beton przestaje pylić i staje się gotową podłogą.</p>
-      <p class="hero-note">Zanim zamówisz, przyjedziemy i wypolerujemy fragment twojej posadzki za darmo. Zobaczysz efekt na własnym betonie, nie na zdjęciu z cudzej realizacji.</p>
-      <div class="hero-cta">
-        <a class="btn btn-accent" href="#wycena">Wyceń posadzkę</a>
-        <span>albo zadzwoń: <a href="tel:+48726180668" data-track="phone_hero"><b>726 180 668</b></a></span>
-      </div>
-      <dl class="facts">
-        <div><dt id="stat-label">Na rynku</dt><dd id="stat-value">od 2009 roku</dd></div>
-        <div><dt>Opinie w Google</dt><dd>5/5 <small>w opiniach poniżej</small></dd></div>
-        <div><dt>Siedziba</dt><dd style="font-family:Barlow,sans-serif;font-weight:600;font-size:18px;padding-top:6px">Białystok, pracujemy w całej Polsce</dd></div>
-      </dl>
+      <p class="lead" id="lead">Szlif, polerowanie i impregnacja posadzek w domach, halach, lokalach i na klatkach schodowych. Przed zleceniem polerujemy fragment twojej posadzki za darmo, żebyś zobaczył efekt na własnym betonie.</p>
     </div>
 
-    <div class="quote" id="wycena">
+    <div class="quote h-form" id="wycena">
       <form id="lead-form" novalidate>
-        <h2>Bezpłatna wycena i próba polerowania</h2>
-        <p class="sub">Zajmie około 30 sekund. Wymagany jest tylko telefon.</p>
+        <div class="q-head"><span>Bezpłatna wycena i próba</span><span id="q-step">Krok 1 z 2</span></div>
+        <div class="q-bar"><div id="q-bar"></div></div>
 
-        <fieldset>
-          <legend>Co mamy wypolerować?</legend>
-          <div class="chips" data-group="seg">
-            <button type="button" data-seg="dom" aria-pressed="true">Dom i garaż</button>
-            <button type="button" data-seg="hala" aria-pressed="false">Hala i magazyn</button>
-            <button type="button" data-seg="lokal" aria-pressed="false">Lokale i budynki publiczne</button>
-            <button type="button" data-seg="kamien" aria-pressed="false">Lastryko, marmur, schody</button>
+        <div class="q-body" id="step1">
+          <h2 id="step1-h" tabindex="-1">Co mamy wypolerować?</h2>
+          <div class="tiles" role="group" aria-labelledby="step1-h">
+            <button type="button" data-seg="dom"><span><b>Dom i garaż</b><small>garaż, salon, piwnica</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF7A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+            <button type="button" data-seg="hala"><span><b>Hala i magazyn</b><small>posadzki przemysłowe</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF7A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+            <button type="button" data-seg="lokal"><span><b>Lokal lub budynek publiczny</b><small>sklep, biuro, hol, korytarz</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF7A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+            <button type="button" data-seg="kamien"><span><b>Lastryko, marmur, schody</b><small>klatki, schody, parapety</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF7A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
           </div>
-        </fieldset>
-
-        <label class="lbl" for="area" style="margin-top:24px">Powierzchnia <span class="opt">(opcjonalnie)</span></label>
-        <div class="field-unit">
-          <input id="area" name="area" type="text" inputmode="numeric" autocomplete="off" placeholder="np. 80" aria-describedby="area-help">
-          <span>m²</span>
+          <p class="q-alt">Wolisz zadzwonić? <a href="tel:+48726180668" data-track="phone_form">726 180 668</a></p>
         </div>
-        <p class="help" id="area-help">Wystarczy z grubsza. Nie wiesz? Zostaw puste, zmierzymy na miejscu.</p>
 
-        <fieldset style="margin-top:24px">
-          <legend>Połysk <span class="opt">(opcjonalnie)</span></legend>
-          <div class="chips" data-group="gloss">
-            <button type="button" data-gloss="mat" aria-pressed="false">Mat</button>
-            <button type="button" data-gloss="polmat" aria-pressed="false">Półmat</button>
-            <button type="button" data-gloss="polysk" aria-pressed="false">Połysk</button>
-            <button type="button" data-gloss="doradzcie" aria-pressed="false">Doradźcie</button>
+        <div class="q-body" id="step2" hidden>
+          <div class="chosen"><span><span class="muted">Obiekt:</span> <strong id="seg-label"></strong></span><button type="button" id="back">Zmień</button></div>
+          <label class="lbl" for="phone">Numer telefonu <span class="opt">(wymagane)</span></label>
+          <div class="tel-wrap">
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" autocorrect="off" placeholder="np. 600 123 456" aria-describedby="phone-err" required>
+            <svg class="ok" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E7B3A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
           </div>
-        </fieldset>
+          <p class="err" id="phone-err" role="alert" hidden>Wpisz 9 cyfr numeru, np. 600 123 456.</p>
+          <label class="lbl" for="area" style="margin-top:20px">Powierzchnia <span class="opt">(opcjonalnie)</span></label>
+          <div class="field-unit"><input id="area" name="area" type="text" inputmode="numeric" autocomplete="off" placeholder="np. 80, jeśli wiesz"><span>m²</span></div>
+          <p class="price" id="price" aria-live="polite" hidden></p>
 
-        <div class="price" aria-live="polite" id="price">Cenę za m² podamy po obejrzeniu posadzki i bezpłatnej próbie polerowania.</div>
+          <input class="hp" type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="hidden" name="segment" id="f-seg" value="">
+          <input type="hidden" name="gclid"><input type="hidden" name="gbraid"><input type="hidden" name="wbraid">
+          <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_term"><input type="hidden" name="utm_content">
+          <input type="hidden" name="page" id="f-page">
 
-        <label class="lbl" for="phone">Telefon <span class="opt">(wymagane)</span></label>
-        <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="np. 600 123 456" aria-describedby="phone-err" required>
-        <p class="err" id="phone-err" role="alert" hidden>Wpisz numer w formacie 600 123 456 (9 cyfr).</p>
-
-        <label class="consent"><input type="checkbox" id="consent" name="consent" aria-describedby="consent-err"><span>Zgadzam się na kontakt telefoniczny w sprawie wyceny. <a href="/polityka-prywatnosci/">Polityka prywatności</a></span></label>
-        <p class="err" id="consent-err" role="alert" hidden>Zaznacz zgodę, żebyśmy mogli oddzwonić.</p>
-
-        <input class="hp" type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <input type="hidden" name="segment" id="f-seg" value="dom">
-        <input type="hidden" name="gloss" id="f-gloss" value="">
-        <input type="hidden" name="gclid"><input type="hidden" name="gbraid"><input type="hidden" name="wbraid">
-        <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_term"><input type="hidden" name="utm_content">
-        <input type="hidden" name="page" id="f-page">
-
-        <button class="btn btn-accent submit" type="submit">Poproś o wycenę i próbę</button>
-        <p class="err" id="send-err" role="alert" hidden>Nie udało się wysłać formularza. Zadzwoń: <a href="tel:+48726180668" style="color:#fff">726 180 668</a></p>
-        <p class="after">Oddzwonimy, dopytamy o stan posadzki i umówimy termin próby. Bez zobowiązań.</p>
-        <p class="trust">Od 2009 roku. Zaufali nam m.in. Skanska, NBP i Bank Pekao.</p>
+          <button class="btn btn-accent submit" type="submit">Odbierz bezpłatną wycenę</button>
+          <p class="err" id="send-err" role="alert" hidden>Nie udało się wysłać formularza. Zadzwoń: <a href="tel:+48726180668" style="color:#fff">726 180 668</a></p>
+          <p class="legal">Oddzwonimy, żeby umówić bezpłatną próbę polerowania. Bez zobowiązań. Wysyłając, zgadzasz się na kontakt w sprawie wyceny (<a href="/polityka-prywatnosci/">polityka prywatności</a>).</p>
+        </div>
       </form>
 
       <div class="done" id="done" role="status" tabindex="-1" hidden>
         <h2>Dziękujemy, mamy zgłoszenie</h2>
         <p>Oddzwonimy na numer <strong id="done-phone" style="color:#fff"></strong> z numeru 726 180 668.</p>
-        <p>W rozmowie dopytamy o posadzkę i umówimy bezpłatną próbę polerowania.</p>
+        <p>Dopytamy o posadzkę i umówimy bezpłatną próbę polerowania.</p>
         <a class="btn" href="tel:+48726180668" data-track="phone_thankyou">Pilne? Zadzwoń teraz</a>
       </div>
     </div>
-  </section>
 
-  <figure class="hero-photo">
-    <img src="img/beton-polerowany-hol.jpg" alt="Polerowana posadzka betonowa w holu z przeszklonymi drzwiami, realizacja LIMAR" width="1000" height="750">
-    <figcaption>Polerowana posadzka betonowa, realizacja LIMAR</figcaption>
-  </figure>
+    <div class="h-media">
+      <ul class="proof">
+        <li><span aria-hidden="true" class="stars">★★★★★</span> <b>5/5</b> w opiniach Google</li>
+        <li><b>Od 2009</b> roku na rynku</li>
+        <li>Białystok i <b>cała Polska</b></li>
+      </ul>
+      <figure class="hero-photo">
+        <img src="img/beton-polerowany-hol.jpg" alt="Polerowana posadzka betonowa w holu z przeszklonymi drzwiami, realizacja LIMAR" width="1000" height="750" fetchpriority="high">
+        <figcaption>Polerowana posadzka betonowa, realizacja LIMAR</figcaption>
+      </figure>
+    </div>
+  </section>
 
   <section class="wrap clients" aria-labelledby="klienci">
     <h2 id="klienci">Zaufali nam m.in.</h2>
@@ -530,40 +513,42 @@ var LIMAR_CONFIG = {
 };
 
 (function () {
-  var SEG = {
-    dom: 'Szlifujemy i polerujemy wylewki w garażach, salonach i piwnicach. Po impregnacji beton przestaje pylić i staje się gotową podłogą.',
-    hala: 'Polerujemy posadzki w halach produkcyjnych i magazynach. Po utwardzeniu i polerowaniu beton przestaje pylić na towar i maszyny.',
-    lokal: 'Polerujemy posadzki w sklepach, biurach, holach i budynkach użyteczności publicznej. Stopień połysku dobieramy do wnętrza.',
-    kamien: 'Odnawiamy lastryko i marmur: schody zewnętrzne, klatki schodowe i parapety. Marmur po szlifie krystalizujemy, żeby odzyskał połysk.'
+  var NAMES = { dom: 'Dom i garaż', hala: 'Hala i magazyn', lokal: 'Lokal lub budynek publiczny', kamien: 'Lastryko, marmur, schody' };
+  var LEADS = {
+    dom: 'Szlifujemy i polerujemy wylewki w garażach, salonach i piwnicach. Po impregnacji beton przestaje pylić. Przed zleceniem polerujemy fragment twojej posadzki za darmo.',
+    hala: 'Polerujemy posadzki w halach produkcyjnych i magazynach. Po utwardzeniu beton przestaje pylić na towar i maszyny. Przed zleceniem robimy bezpłatną próbę na twojej hali.',
+    lokal: 'Polerujemy posadzki w sklepach, biurach, holach i budynkach publicznych. Stopień połysku dobieramy do wnętrza. Przed zleceniem robimy bezpłatną próbę na miejscu.',
+    kamien: 'Odnawiamy lastryko i marmur: schody zewnętrzne, klatki schodowe i parapety. Przed zleceniem robimy bezpłatną próbę, żebyś zobaczył efekt.'
   };
-  var GLOSS = { mat: 0.9, polmat: 1, polysk: 1.15, doradzcie: 1 };
-  var state = { seg: 'dom', gloss: '' };
+  var state = { seg: '', step: 1 };
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   window.dataLayer = window.dataLayer || [];
 
-  /* segment: zakładki w hero i wybór w formularzu */
-  function setSeg(seg) {
-    if (!SEG[seg]) return;
-    state.seg = seg;
-    $$('[data-seg]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-seg') === seg)); });
-    $('#lead').textContent = SEG[seg];
-    $('#f-seg').value = seg;
-    updatePrice();
+  /* kroki formularza */
+  function goStep(n, focus) {
+    state.step = n;
+    $('#step1').hidden = n !== 1;
+    $('#step2').hidden = n !== 2;
+    $('#q-step').textContent = 'Krok ' + n + ' z 2';
+    $('#q-bar').style.width = n === 1 ? '50%' : '100%';
+    if (focus) (n === 2 ? $('#phone') : $('#step1-h')).focus({ preventScroll: true });
   }
-  $$('[data-seg]').forEach(function (b) { b.addEventListener('click', function () { setSeg(b.getAttribute('data-seg')); }); });
-  $$('[data-seg-link]').forEach(function (a) { a.addEventListener('click', function () { setSeg(a.getAttribute('data-seg-link')); }); });
-
-  /* połysk: można odznaczyć */
-  $$('[data-gloss]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var g = b.getAttribute('data-gloss');
-      state.gloss = state.gloss === g ? '' : g;
-      $$('[data-gloss]').forEach(function (x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-gloss') === state.gloss)); });
-      $('#f-gloss').value = state.gloss;
-      updatePrice();
-    });
-  });
+  function setSeg(seg, advance) {
+    if (!NAMES[seg]) return;
+    state.seg = seg;
+    $('#f-seg').value = seg;
+    $('#seg-label').textContent = NAMES[seg];
+    $$('[data-seg]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-seg') === seg); });
+    updatePrice();
+    if (advance) {
+      goStep(2, true);
+      window.dataLayer.push({ event: 'form_step', step: 2, segment: seg });
+    }
+  }
+  $$('[data-seg]').forEach(function (b) { b.addEventListener('click', function () { setSeg(b.getAttribute('data-seg'), true); }); });
+  $$('[data-seg-link]').forEach(function (a) { a.addEventListener('click', function () { setSeg(a.getAttribute('data-seg-link'), true); }); });
+  $('#back').addEventListener('click', function () { goStep(1, true); });
 
   /* metraż i cena */
   var area = $('#area');
@@ -572,19 +557,12 @@ var LIMAR_CONFIG = {
   function updatePrice() {
     var r = LIMAR_CONFIG.rates[state.seg] || [0, 0];
     var a = parseInt(area.value.replace(/\D/g, ''), 10) || 0;
-    var m = GLOSS[state.gloss] || 1;
-    var hasRates = r[0] > 0 && r[1] > 0;
-    $('#stat-label').textContent = hasRates ? 'Cena za m² netto' : 'Na rynku';
-    $('#stat-value').textContent = hasRates ? 'od ' + r[0] + ' zł' : 'od 2009 roku';
     var box = $('#price');
-    if (hasRates && a > 0) {
-      var lo = Math.round(r[0] * m), hi = Math.round(r[1] * m);
-      box.innerHTML = '<span>Orientacyjny koszt netto</span><strong></strong><span></span>';
-      box.querySelector('strong').textContent = fmt(a * lo) + ' do ' + fmt(a * hi) + ' zł';
-      box.querySelectorAll('span')[1].textContent = lo + '-' + hi + ' zł/m². Dokładną kwotę podamy po próbie.';
-    } else {
-      box.textContent = 'Cenę za m² podamy po obejrzeniu posadzki i bezpłatnej próbie polerowania.';
-    }
+    if (r[0] > 0 && r[1] > 0 && a > 0) {
+      box.hidden = false;
+      box.innerHTML = 'Orientacyjnie <strong></strong> netto (' + r[0] + '-' + r[1] + ' zł/m²)';
+      box.querySelector('strong').textContent = fmt(a * r[0]) + ' do ' + fmt(a * r[1]) + ' zł';
+    } else { box.hidden = true; }
   }
 
   /* gclid i UTM z adresu, zapamiętane na czas wizyty */
@@ -596,49 +574,44 @@ var LIMAR_CONFIG = {
     if (f && v) f.value = v;
   });
   $('#f-page').value = location.href.split('#')[0];
-  /* ?seg=hala ustawia segment pod grupę reklam */
-  if (params.get('seg')) setSeg(params.get('seg'));
+  /* ?seg=hala: tekst pod grupę reklam i od razu krok 2 */
+  var urlSeg = params.get('seg');
+  if (NAMES[urlSeg]) { $('#lead').textContent = LEADS[urlSeg]; setSeg(urlSeg, false); goStep(2, false); }
 
-  /* walidacja i wysyłka */
-  var form = $('#lead-form'), phone = $('#phone'), consent = $('#consent');
-  function phoneDigits() {
-    var d = phone.value.replace(/\D/g, '');
-    if (d.length === 11 && d.indexOf('48') === 0) d = d.slice(2);
-    return d;
-  }
-  function showErr(input, el, bad) { input.setAttribute('aria-invalid', String(bad)); el.hidden = !bad; }
-  var tried = false;
-  phone.addEventListener('blur', function () { if (tried || phone.value) showErr(phone, $('#phone-err'), phoneDigits().length !== 9); });
-  phone.addEventListener('input', function () { if (phone.getAttribute('aria-invalid') === 'true' && phoneDigits().length === 9) showErr(phone, $('#phone-err'), false); });
-  consent.addEventListener('change', function () { if (consent.checked) showErr(consent, $('#consent-err'), false); });
+  /* telefon: walidacja po wyjściu z pola i przy wysyłce, potwierdzenie gdy poprawny */
+  var form = $('#lead-form'), phone = $('#phone'), tel = $('.tel-wrap');
+  function digits() { var d = phone.value.replace(/\D/g, ''); if (d.length === 11 && d.indexOf('48') === 0) d = d.slice(2); return d; }
+  function showErr(bad) { phone.setAttribute('aria-invalid', String(bad)); $('#phone-err').hidden = !bad; }
+  phone.addEventListener('blur', function () { if (phone.value) showErr(digits().length !== 9); });
+  phone.addEventListener('input', function () {
+    var ok = digits().length === 9;
+    tel.classList.toggle('valid', ok);
+    if (ok && phone.getAttribute('aria-invalid') === 'true') showErr(false);
+  });
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    tried = true;
-    var okPhone = phoneDigits().length === 9, okConsent = consent.checked;
-    showErr(phone, $('#phone-err'), !okPhone);
-    showErr(consent, $('#consent-err'), !okConsent);
-    if (!okPhone) { phone.focus(); return; }
-    if (!okConsent) { consent.focus(); return; }
+    if (!state.seg) { goStep(1, true); return; }
+    if (digits().length !== 9) { showErr(true); phone.focus(); return; }
     var btn = form.querySelector('.submit');
     btn.setAttribute('aria-busy', 'true'); btn.disabled = true; btn.textContent = 'Wysyłamy…';
     $('#send-err').hidden = true;
     var data = {};
     new FormData(form).forEach(function (v, k) { data[k] = v; });
-    data.phone = '+48' + phoneDigits();
+    data.phone = '+48' + digits();
     data.consent = 'tak';
     fetch(LIMAR_CONFIG.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (res) {
         if (!res || !res.ok) throw new Error('bad');
-        window.dataLayer.push({ event: 'generate_lead', lead_source: 'formularz_wycena', segment: data.segment, area_m2: data.area || '', gloss: data.gloss || '', user_data: { phone_number: data.phone } });
+        window.dataLayer.push({ event: 'generate_lead', lead_source: 'formularz_wycena', segment: data.segment, area_m2: data.area || '', user_data: { phone_number: data.phone } });
         $('#done-phone').textContent = phone.value;
         form.hidden = true;
         var done = $('#done'); done.hidden = false; done.focus();
       })
       .catch(function () {
         $('#send-err').hidden = false;
-        btn.removeAttribute('aria-busy'); btn.disabled = false; btn.textContent = 'Poproś o wycenę i próbę';
+        btn.removeAttribute('aria-busy'); btn.disabled = false; btn.textContent = 'Odbierz bezpłatną wycenę';
       });
   });
 
@@ -646,6 +619,12 @@ var LIMAR_CONFIG = {
   $$('a[href^="tel:"]').forEach(function (a) {
     a.addEventListener('click', function () { window.dataLayer.push({ event: 'phone_click', click_location: a.getAttribute('data-track') || 'inne' }); });
   });
+
+  /* pasek na telefonie: chowa się, gdy formularz jest na ekranie */
+  var mbar = $('.mbar');
+  if ('IntersectionObserver' in window && mbar) {
+    new IntersectionObserver(function (en) { mbar.classList.toggle('hide', en[0].isIntersecting); }, { threshold: 0.15 }).observe($('#wycena'));
+  }
 
   /* przed/po */
   var ba = $('#ba'), baRange = $('.ba-range', ba);
